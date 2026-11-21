@@ -71,7 +71,7 @@ function DetailView() {
             <div 
                 className='
                     grid grid-rows-[auto_1fr]
-                    py-5 mx-10
+                    py-5 mx-10 gap-5 h-full min-h-0
                     '>
 
                 {/* Title and initial meta data */}
@@ -84,7 +84,7 @@ function DetailView() {
                         </h1>
                         <p
                             className={`
-                                    font-lato text-wiseGrey3 mt-2
+                                    font-lato text-wiseGrey3
                                 `}
                         >
                         Issue #{ticket?.ticketNumber + ' '}
@@ -123,31 +123,32 @@ function DetailView() {
                 {/* Meta data editing and submission */}
                 <div 
                     className={`
-                        grid grid-cols-[auto_0.5fr] gap-10
-                        mt-10
+                        flex flex-row gap-5 max-h-full min-h-0 
                     `}>
 
                     <div 
                         className={`
-                            grid gap-3 min-w-130
-                            bg-white p-9 rounded-2xl
+                            flex flex-col gap-3 border border-wiseGrey4/30
+                            bg-white p-7 rounded-2xl overflow-hidden flex-1
                         `}>
-                        <h3 className='font-lato font-semibold text-xl'>Conversation</h3>
-                        <div className='overflow-auto h-fit border-b-4 border-wiseGrey4/30'>
-                            {ticket?.description?.bodyText 
-                            ? <ReadOnlyEditor inputText={ticket?.description?.bodyText}/> 
-                            : 'Description loading...'}
+                        <h3 className='font-lato font-semibold text-xl shrink-0'>Conversation</h3>
+                        <div
+                            className='
+                                border border-wiseGrey4/50 rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden
+                            '
+                        >
+                            <NewComment 
+                                urlParams={params.ticketId}
+                                description={ticket?.description?.bodyText}
+                                mentionsStateFunc={setNewFollowers} />
                         </div>
-                        <NewComment 
-                            urlParams={params.ticketId}
-                            mentionsStateFunc={setNewFollowers} />
                     </div>
                     
                     {/* Meta Data */}
                     <div 
                         className={`
-                            inner-outer-most flex flex-col gap-8
-                            bg-white p-9 rounded-2xl h-fit min-w-75
+                            inner-outer-most flex flex-col gap-5 border border-wiseGrey4/30
+                            bg-white p-7 rounded-2xl min-w-100 min-h-0 overflow-y-auto
                         `}>
                         <h1
                             className={`
@@ -157,30 +158,30 @@ function DetailView() {
                             Issue Details
                         </h1>
                         <div className='grid gap-3'>
-                            <h3 className='font-lato font-semibold text-lg'>Department</h3>
+                            <h3 className='font-lato font-semibold'>Department</h3>
                             <p className='
                                 font-lato font-light
-                                bg-wiseRose5 p-3 rounded-lg
+                                bg-wiseRose5 px-3 py-1 rounded-lg
                             '>
                                 {ticket?.departmentId?.name}
                             </p>
                         </div>
                         <div className='grid gap-3'>
-                            <h3 className='font-lato font-semibold text-lg'>
+                            <h3 className='font-lato font-semibold '>
                                 Request Type
                             </h3>
                             <p className='
                                 font-lato font-light
-                                bg-wiseRose5 p-3 rounded-lg
+                                bg-wiseRose5 px-3 py-1 rounded-lg
                             '>
                                 {ticket?.ticketType}
                             </p>
                         </div>
                         <div className='grid gap-3'>
-                            <h3 className='font-lato font-semibold text-lg'>Status</h3>
+                            <h3 className='font-lato font-semibold '>Status</h3>
                             <p className='
                                 font-lato font-light
-                                bg-wiseRose5 p-3 rounded-lg
+                                bg-wiseRose5 px-3 py-1 rounded-lg
                             '>
                                 {ticket?.status}
                             </p>
@@ -188,12 +189,12 @@ function DetailView() {
                         <div
                             className='flex flex-col gap-2'
                         >
-                            <h3 className='font-lato font-semibold text-lg'>
+                            <h3 className='font-lato font-semibold '>
                                 Assignee
                             </h3>
                             <p className='
                                 font-lato font-light
-                                bg-wiseRose5 p-3 rounded-lg
+                                bg-wiseRose5 px-3 py-1 rounded-lg
                             '>
                                 {ticket?.assignedTo 
                                     ? ticket?.assignedTo?.firstName + " " + ticket?.assignedTo?.lastName 
