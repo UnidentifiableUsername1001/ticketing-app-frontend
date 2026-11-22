@@ -3,8 +3,7 @@ import Select from 'react-select';
 import { useNavigate, useParams } from 'react-router';
 import { useGetAllUsers } from '../../hooks/user-fetch-hooks/useUsers';
 import { jwtDecode } from 'jwt-decode';
-import { ReadOnlyEditor } from './sub-components/ReadOnlyEditor';
-import { style1 } from '../../hooks/assorted/react-select-styles';
+import { style1, style2 } from '../../hooks/assorted/react-select-styles';
 import { NewComment } from './sub-components/CommentTile';
 import { useUpdateTicketMeta, useGetTicketById } from '../../hooks/ticket-fetch/useTickets';
 import { calculateTimeElapsed } from '../../hooks/assorted/ticketConstants';
@@ -35,7 +34,14 @@ function DetailView() {
             followers: newFollowers
         };
         updateTicket(payload);
-    }
+    };
+
+    const assignableUsers = allUsers?.filter((user) => {
+            if(user?.departmentId?._id === ticket?.departmentId?._id) {
+                return user
+            };
+            return;
+        });
 
     if (isGettingTicket) {
         return (
@@ -135,11 +141,12 @@ function DetailView() {
                         <div
                             className='
                                 border border-wiseGrey4/50 rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden
+                                pt-4
                             '
                         >
                             <NewComment 
                                 urlParams={params.ticketId}
-                                description={ticket?.description?.bodyText}
+                                ticketData={ticket}
                                 mentionsStateFunc={setNewFollowers} />
                         </div>
                     </div>
@@ -148,15 +155,88 @@ function DetailView() {
                     <div 
                         className={`
                             inner-outer-most flex flex-col gap-5 border border-wiseGrey4/30
-                            bg-white p-7 rounded-2xl min-w-100 min-h-0 overflow-y-auto
+                            bg-white p-7 rounded-2xl min-w-100 min-h-0 self-start
                         `}>
                         <h1
                             className={`
-                                   font-lato text-2xl font-bold 
+                                   font-lato text-xl font-bold 
                                 `}
                         >
                             Issue Details
                         </h1>
+                        <div className='grid gap-2'>
+                            <h3 className='font-lato font-semibold '>Status</h3>
+                            {canEditMetaData
+                            ? ( 
+                                <Select
+                                    unstyled
+                                    value={draftStatus}
+                                    options={statusOptions}
+                                    placeholder={ticket.status}
+                                    onChange={(selectedOption) => setDraftStatus(selectedOption)}
+                                    classNames={style2} />
+                                )
+                                : (<>
+                                    <p className='
+                                        font-lato font-light
+                                        bg-wiseRose5 px-3 py-1 rounded-lg
+                                    '>
+                                        {ticket?.status}
+                                    </p>       
+                                </>)
+                            }
+                        </div>
+                        <div
+                            className='flex flex-col gap-2 '
+                        >
+                            <h3 className='font-lato font-semibold '>
+                                Assignee
+                            </h3>
+                            {canEditMetaData
+                                ? (
+                                    <div className=' font-lato grid gap-3'>
+                                        {allUsersError 
+                                            ? (
+                                                <p>
+                                                    Error Retrieving users
+                                                </p>
+                                            ) 
+                                            : allUsersPending ? (
+                                                <p>
+                                                    Loading users...
+                                                </p>
+                                            )
+                                            : (
+                                                <Select
+                                                unstyled
+                                                value={draftAssignee}
+                                                placeholder={ticket?.assignedTo ?? 'Unassigned'}
+                                                options={assignableUsers?.map((user) => {
+                                                    if(user?.departmentId?._id === ticket?.departmentId?._id) {
+                                                        return {
+                                                            label: user.firstName + ' ' + user.lastName,
+                                                            value: user._id
+                                                        }
+                                                    }
+                                                    return;
+                                                })}
+                                                onChange={(selectedOption) => setDraftAssignee(selectedOption)}
+                                                classNames={style2} />
+                                            )
+                                        }
+                                        
+                                    </div>
+                                )
+                                : (<>
+                                    <p className='
+                                        font-lato font-light
+                                        bg-wiseRose5 px-3 py-1 rounded-lg
+                                    '>
+                                        {ticket?.assignedTo}
+                                    </p>        
+                                </>)
+                            }
+                        </div>
                         <div className='grid gap-3'>
                             <h3 className='font-lato font-semibold'>Department</h3>
                             <p className='
@@ -177,82 +257,6 @@ function DetailView() {
                                 {ticket?.ticketType}
                             </p>
                         </div>
-                        <div className='grid gap-3'>
-                            <h3 className='font-lato font-semibold '>Status</h3>
-                            <p className='
-                                font-lato font-light
-                                bg-wiseRose5 px-3 py-1 rounded-lg
-                            '>
-                                {ticket?.status}
-                            </p>
-                        </div>
-                        <div
-                            className='flex flex-col gap-2'
-                        >
-                            <h3 className='font-lato font-semibold '>
-                                Assignee
-                            </h3>
-                            <p className='
-                                font-lato font-light
-                                bg-wiseRose5 px-3 py-1 rounded-lg
-                            '>
-                                {ticket?.assignedTo 
-                                    ? ticket?.assignedTo?.firstName + " " + ticket?.assignedTo?.lastName 
-                                    : 'Unnassigned'}
-                            </p>
-                        </div>
-
-                        {/* quasi-form for meta data editing and submission */}
-                        {canEditMetaData
-                            ? (
-                                <div className=' font-lato grid gap-3'>
-                                    <label htmlFor='assignedUser' className='font-lato font-semibold text-lg'>
-                                        Change assigned user?
-                                    </label>
-                                    {allUsersError 
-                                        ? (
-                                            <p>
-                                                Error Retrieving users
-                                            </p>
-                                        ) 
-                                        : allUsersPending ? (
-                                            <p>
-                                                Loading users...
-                                            </p>
-                                        )
-                                        : (
-                                            <Select
-                                            unstyled
-                                            value={draftAssignee}
-                                            options={allUsers.map((user) => ({
-                                                label: user.firstName + ' ' + user.lastName,
-                                                value: user._id
-                                            }))}
-                                            onChange={(selectedOption) => setDraftAssignee(selectedOption)}
-                                            classNames={style1} />
-                                        )
-                                    }
-                                    
-                                </div>
-                            )
-                            : (<></>)
-                        }
-                        {canEditMetaData
-                            ? (
-                                <div className='grid gap-3'>
-                                    <label htmlFor='status' className='font-lato font-semibold text-lg'>
-                                        Change status?
-                                    </label>
-                                    <Select
-                                        unstyled
-                                        value={draftStatus}
-                                        options={statusOptions}
-                                        onChange={(selectedOption) => setDraftStatus(selectedOption)}
-                                        classNames={style1} />
-                                </div>   
-                            )
-                            : (<></>)
-                        }
                     </div>    
                 </div>
             </div>

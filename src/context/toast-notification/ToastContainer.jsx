@@ -7,7 +7,7 @@ export const ToastContainer = () => {
 
     return (
         <div className='
-            fixed top-30 right-50 w-fit flex flex-col gap-5 z-50
+            fixed top-30 right-25 w-fit flex flex-col gap-5 z-50
         '>
             {toasts.map((toast) => (
                 <Toast key={toast.id} {...toast} onClose={() => removeToast(toast.id)} />

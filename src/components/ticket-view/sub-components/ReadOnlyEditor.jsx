@@ -23,7 +23,7 @@ export function ReadOnlyEditor ({inputText}) {
 
     return (
         <>
-            <div className='tiptap-container'>
+            <div className='tiptap-container readonly-tiptap'>
                 <EditorContent editor={editor}/>
             </div>
         </>

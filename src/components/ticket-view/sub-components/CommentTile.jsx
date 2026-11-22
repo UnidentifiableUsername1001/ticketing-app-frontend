@@ -3,8 +3,9 @@ import { useSearchParams } from 'react-router';
 import { useGetComments, useAddComment } from '../../../hooks/ticket-fetch/useTickets';
 import { ReadOnlyEditor } from './ReadOnlyEditor';
 import { RichTextEditor } from '../../tip-tap-text-editor/TipTap';
+import { calculateTimeElapsed } from '../../../hooks/assorted/ticketConstants';
 
-export function NewComment({mentionsStateFunc, description}) {
+export function NewComment({mentionsStateFunc, ticketData}) {
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -52,12 +53,41 @@ export function NewComment({mentionsStateFunc, description}) {
         };
     
     return (
-        <div className='flex flex-col flex-1 min-h-0 pb-5'>
+        <div className='flex flex-col flex-1 min-h-0 pb-5 font-lato'>
             <div className="flex flex-col gap-3 flex-1 min-h-0 overflow-y-auto">
-                <div className="border-b-4 p-3 border-wiseGrey4/30">
-                    {description
-                        ? <ReadOnlyEditor inputText={description} />
-                        : 'Description loading...'}
+                <div 
+                    className="
+                         border border-wiseGrey4/40 rounded-lg
+                        flex flex-col gap-3 mx-4
+                    "
+                >
+                     
+                    <div 
+                        className='
+                            flex flex-col gap-2
+                            bg-wiseRose5 p-2 rounded-lg
+                    '>
+                        <h2
+                            className='
+                                text-lg font-bold rounded-lg
+                            '
+                        >
+                            Description
+                        </h2>
+                        <p
+                            className='flex flex-row gap-1 place-items-center'
+                        >
+                            <span className='font-lato font-bold text-wiseGrey3 text-sm'>
+                                {ticketData?.createdBy?.firstName + " " + ticketData?.createdBy?.lastName + " "}
+                            </span>
+                            <span className='text-wiseGrey3 font-lato italic text-sm'>
+                                {calculateTimeElapsed(ticketData?.createdAt)}
+                            </span>
+                        </p>
+                    </div>
+                    {ticketData
+                        ? <ReadOnlyEditor inputText={ticketData?.description?.bodyText} />
+                        : 'Description loading...'}  
                 </div>
                 <div className='flex flex-row justify-center shrink-0'>
                     <div className={`flex flex-row`}>
@@ -96,35 +126,55 @@ export function NewComment({mentionsStateFunc, description}) {
                         </div>
                     </div>
                 </div>
-                
-                {comments?.results && comments.results.length !== 0 ? comments.results.map((comment, index) => (
-                    <div key={index} className='border-b-2 border-wiseGrey4/30 px-3'>
-                        {comment ? (<>
-                            <div className=''>
-                                <span className='font-lato font-semibold'>
-                                    {comment.postedBy?.firstName + " " + comment.postedBy?.lastName + " "}
-                                </span>
-                                <span className='pl-2'>/</span>
-                                <span className='text-wiseGrey3 font-lato italic pl-2 text-sm'>
-                                    {new Date(comment.createdAt).toLocaleString()}
-                                </span>
-                            </div>
-                            <div className='font-lato'>
-                                <ReadOnlyEditor inputText={comment.bodyText}/>
-                            </div>                           
-                        </>) : (<></>)}
-                    </div>
-                )) : (
-                    <div className='text-wiseGrey4'>
-                        No comments to show...
-                    </div>
-                )}
-                
+                <div
+                    className='
+                            mx-4 border border-wiseGrey4/40 rounded-lg
+                    '
+                >
+                    {comments?.results && comments.results.length !== 0 ? comments.results.map((comment, index) => (
+                        <div key={index} className='border-b-2 border-wiseGrey4/30'>
+                            {comment ? (<>
+                                <div 
+                                    className='
+                                        flex flex-row gap-2 bg-wiseGrey4/20 p-2 
+                                        items-center text-sm 
+                                    '
+                                >
+                                    <span className='font-lato font-semibold'>
+                                        {comment.postedBy?.firstName + " " + comment.postedBy?.lastName + " "}
+                                    </span>
+                                    <span className='text-wiseGrey3 font-lato italic text-sm'>
+                                        {calculateTimeElapsed(comment.createdAt)}
+                                    </span>
+                                    {index === 0 
+                                        ? (
+                                            <span
+                                                className='
+                                                    italic text-red-600 
+                                                '
+                                            >
+                                                Newest
+                                            </span>
+                                        )
+                                        : (<></>)
+                                    }
+                                </div>
+                                <div className='font-lato mx-2'>
+                                    <ReadOnlyEditor inputText={comment.bodyText}/>
+                                </div>                           
+                            </>) : (<></>)}
+                        </div>
+                    )) : (
+                        <div className='text-wiseGrey4'>
+                            No comments to show...
+                        </div>
+                    )}
+                </div>
             </div>
             <div
                 onClick={() => setShowCommentInput(!showCommentInput)} 
                 className={`
-                    font-lato text-wiseGrey mx-10 p-4 h-30 border border-wiseGrey4/30 
+                    font-lato text-wiseGrey ml-4 mr-8 p-4 h-30 border border-wiseGrey4/30 
                     cursor-text transition hover:text-wiseRose4 hover:border-wiseRose4
                     rounded-lg bg-wiseRose5
                     ${showCommentInput ? 'hidden' : ''}`
@@ -134,7 +184,7 @@ export function NewComment({mentionsStateFunc, description}) {
             </div>
             <div 
                 className={`
-                    flex flex-col gap-2 px-5 shrink-0 bg-white
+                    flex flex-col gap-2 ml-4 mr-8 shrink-0
                     ${showCommentInput ? '' : 'hidden'}
                 `
                 }
