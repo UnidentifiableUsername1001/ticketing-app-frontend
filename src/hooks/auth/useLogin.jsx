@@ -32,7 +32,7 @@ export function useLogin (object) {
 
                 const errorMessage = errorData?.message || 'Request failed';
 
-                throw new HttpError(response.status, errorMessage, data)
+                throw new HttpError(response.status, errorMessage, errorData)
             };
 
             const data = await response.json();

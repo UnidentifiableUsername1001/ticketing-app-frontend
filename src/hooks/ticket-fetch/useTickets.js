@@ -151,7 +151,6 @@ function useGetTicketById(ticketId) {
 };
 
 function useAddComment() {
-
     const jwt = sessionStorage.getItem('auth-token');
     const params = useParams();
     const ticketId = params.ticketId;
@@ -192,10 +191,10 @@ function useAddComment() {
             await queryClient.cancelQueries(['comments']);
             const previous = queryClient.getQueryData(['commnets', ticketId]);
             queryClient.setQueryData(['comments', ticketId], (old) => {
-                let array = [...old.commentArray, comment];
+                let array = [...old.results, comment];
                 return {
                     ...old,
-                    commentArray: array
+                    results: array
                 }    
             });
             
@@ -212,7 +211,7 @@ function useAddComment() {
     });
 
     return {
-        addComment: mutationResult.mutate,
+        addComment: mutationResult.mutateAsync,
         isAdding: mutationResult.isPending,
         errorAdding: mutationResult.isError,
         commentAdded: mutationResult.isSuccess

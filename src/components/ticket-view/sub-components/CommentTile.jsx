@@ -30,21 +30,22 @@ export function NewComment({mentionsStateFunc, ticketData}) {
     }
 
     const handleCommentSubmit = async () => {
+            
             const parser = new DOMParser();
             const parsedBody = parser.parseFromString(newComment, 'text/html');
-
+            
             const idArr = parsedBody.querySelectorAll('[data-id]');
-
+            
             const mentionIds = Array.from(idArr).map(node => node.getAttribute('data-id'));
-
+            
             mentionsStateFunc(mentionIds);
 
             let payload = {
                 bodyText: newComment,
                 mentions: mentionIds
             };
-
-            addComment(payload, {
+            
+            await addComment(payload, {
                 onSuccess: () => {
                     setNewComment(null)
                     setShowCommentInput(!showCommentInput)
@@ -202,7 +203,7 @@ export function NewComment({mentionsStateFunc, ticketData}) {
                     </button>
                     <button 
                         type='button'
-                        onClick={handleCommentSubmit} 
+                        onClick={() => handleCommentSubmit()} 
                         className='button1-no-width w-20 font-bold'>
                             Save 
                     </button>
