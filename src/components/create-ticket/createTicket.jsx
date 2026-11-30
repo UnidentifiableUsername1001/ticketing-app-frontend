@@ -8,7 +8,7 @@ import { RenderFields } from "./sub-components/RenderFields";
 import { useSearchParams } from "react-router";
 import { useUploadAttachment } from "../../hooks/ticket-fetch/useTickets";
 import { ToastContext } from "../../context/toast-notification/ToastContext";
-import { style1 } from "../../hooks/assorted/react-select-styles";
+import { style1, style2 } from "../../hooks/assorted/react-select-styles";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faCircleQuestion } from "@fortawesome/free-solid-svg-icons";
 
@@ -53,22 +53,13 @@ function CreateTicket() {
                 value: type
             }));
 
-            mappedArray.unshift({
-                label: 'General Enquiry',
-                value: {
-                    typeName: 'General Enquiry',
-                    fields: [
-                    ]
-                }
-            });
-
             return setSelectedDeptTickets(mappedArray);
         };
     };
 
     const prepRenderFormState = (ticketTypeObj) => {
 
-    if (!ticketTypeObj?.value) return;
+        if (!ticketTypeObj?.value) return;
 
         const defaultLeadingFields = [
             { name: 'title', 
@@ -106,7 +97,7 @@ function CreateTicket() {
             departmentId: fetchedDept?._id,
             ticketType: ticketTypeObj.value.typeName
         }));
-    }
+    };
 
 
     const handleNormalChange = (event) => {
@@ -289,10 +280,10 @@ function CreateTicket() {
                         <div 
                             className={`
                                     font-semibold
-                                    text-2xl mb-3 flex flex-row gap-3
+                                    text-xl mb-3 flex flex-row gap-3
                                 `} 
                             htmlFor='ticketType'>
-                            <span>Request Type: </span>
+                            <span>Request Type </span>
                             {tickTypeToRender && Object.keys(tickTypeToRender).length > 0
                                 ? (
                                     <>
@@ -311,21 +302,44 @@ function CreateTicket() {
                                 )
                             }
                         </div>
-                        <div
-                            className={`
-                                    flex flex-col gap-3 shrink-0
+                        {!selectedDeptTickets || selectedDeptTickets?.length < 1
+                            ? (
+                                <div
+                                    className={`
+                                            flex flex-col gap-3 shrink-0
 
-                                `}
-                        >
+                                        `}
+                                >
+                                    <p
+                                        className="
+                                            text-wrap
+                                            w-fit
+                                        "
+                                    >
+                                        There are no requests to choose for this department. 
+                                        Please contact your administrator to create request types for this team.
+                                    </p>
+                                </div>
+                            )
+                            : (
+                                <div
+                                    className={`
+                                            flex flex-col gap-3 shrink-0
 
-                            <Select 
-                                unstyled
-                                classNames={style1}
-                                options={selectedDeptTickets}
-                                value={tickTypeToRender}
-                                onChange={(selectedOption) => prepRenderFormState(selectedOption)}
-                            />
-                        </div>
+                                        `}
+                                >
+                                    
+                                    <Select 
+                                        unstyled
+                                        classNames={style2}
+                                        options={selectedDeptTickets}
+                                        value={tickTypeToRender}
+                                        onChange={(selectedOption) => prepRenderFormState(selectedOption)}
+                                    />
+                                </div>
+                            )
+                        }
+                        
                     </div>
 
                     <div className={`

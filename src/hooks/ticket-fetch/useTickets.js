@@ -405,7 +405,7 @@ function useUpdateTicketMeta() {
     });
 
     return {
-        updateTicket: mutationResult.mutate,
+        updateTicket: mutationResult.mutateAsync,
         ticketUpdating: mutationResult.isPending,
         errorUpdatingTicket: mutationResult.isError,
     }

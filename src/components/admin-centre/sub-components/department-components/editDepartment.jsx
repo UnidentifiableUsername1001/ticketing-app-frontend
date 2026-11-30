@@ -65,11 +65,10 @@ export function EditDepartment({targetDept, setOverlay}) {
     };
 
     const handleSubmit = async () => {
-        console.log(formData)
         try {
             const response = await update(formData);
             addToast({msg: `${response.department.name} team updated!`, type: "success"});
-            setOverlay(false);
+            setOverlay('');
         } catch(e) {
             console.error(e);
             addToast({msg: e.message, type: "error"});

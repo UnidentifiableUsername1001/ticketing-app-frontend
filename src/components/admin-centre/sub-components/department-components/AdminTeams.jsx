@@ -412,7 +412,7 @@ export function AdminTeams() {
                                     <tr>
                                         <td></td>
                                         <td></td>
-                                        <td className='py-10'>No tickets to show in this view</td>
+                                        <td className='py-10'>Add a request type to this department and it will show here</td>
                                         <td></td>
                                         <td></td>
                                     </tr>

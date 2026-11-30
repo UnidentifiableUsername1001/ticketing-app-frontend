@@ -60,7 +60,7 @@ function useCreateDepartment() {
     })
 
     return {
-        createDepartment: createDepartment.mutate,
+        createDepartment: createDepartment.mutateAsync,
         deptCreated: createDepartment.isSuccess,
         deptPending: createDepartment.isPending,
         deptError: createDepartment.isError

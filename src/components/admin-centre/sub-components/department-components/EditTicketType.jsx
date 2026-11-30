@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquarePlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { expectedTypeMapping, dataSources } from '../../../../hooks/assorted/ticketConstants';
 import Select from 'react-select';
-import { style1 } from '../../../../hooks/assorted/react-select-styles';
+import { style1, style2 } from '../../../../hooks/assorted/react-select-styles';
 
 export function EditTicketType ({appendTypeFunc, showTicketState, currentTicket, index}) {
 
@@ -14,6 +14,7 @@ export function EditTicketType ({appendTypeFunc, showTicketState, currentTicket,
             name: '',
             expectedType: '',
             dataSource: '',
+            toolTipText: '',
             required: null          
         }];
 
@@ -115,13 +116,23 @@ export function EditTicketType ({appendTypeFunc, showTicketState, currentTicket,
                         </div>
                         
                         <div className='grid grid-cols-1 gap-2 col-span-2 '>
-                            <label className='admin-form-label' htmlFor={field.name}>Title</label>
+                            <label className='admin-form-label' htmlFor={field.name}>Label</label>
                             <input
                                 className='admin-form-control'
                                 type='text'
                                 name='name'
                                 placeholder='E.g. Select the equipment'
                                 value={field.name}
+                                onChange={(e) => handleFieldChange(index, e.target.name, e.target.value)}/>
+                        </div>
+                        <div className='grid grid-cols-1 gap-2 col-span-2 '>
+                            <label className='admin-form-label'>Tooltip text</label>
+                            <input
+                                className='admin-form-control'
+                                type='text'
+                                name='toolTipText'
+                                placeholder='Describe what this field is for'
+                                value={field.toolTipText}
                                 onChange={(e) => handleFieldChange(index, e.target.name, e.target.value)}/>
                         </div>
                         <div className='grid grid-cols-1 gap-2'>
@@ -139,7 +150,7 @@ export function EditTicketType ({appendTypeFunc, showTicketState, currentTicket,
                                     <label className='admin-form-label' htmlFor={field.dataSource}>Data Source</label>
                                     <Select
                                         unstyled
-                                        classNames={style1}
+                                        classNames={style2}
                                         value={dataSources.find(option => option.value === field.dataSource) || null}
                                         options={dataSources}
                                         onChange={(selectedOption) => handleFieldChange(index, 'dataSource', selectedOption ? selectedOption.value : '')} />

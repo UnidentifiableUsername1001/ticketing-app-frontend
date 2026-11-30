@@ -3,7 +3,7 @@ import Select from 'react-select';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquarePlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { expectedTypeMapping, dataSources } from '../../../../hooks/assorted/ticketConstants';
-import { style1 } from '../../../../hooks/assorted/react-select-styles';
+import { style1, style2 } from '../../../../hooks/assorted/react-select-styles';
 
 export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
 
@@ -13,6 +13,7 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
             name: '',
             expectedType: '',
             dataSource: '',
+            toolTipText: '',
             required: null
         }]
     });
@@ -22,6 +23,7 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
             name: '',
             expectedType: '',
             dataSource: '',
+            toolTipText: '',
             required: null          
         }];
 
@@ -64,6 +66,7 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
                 name: '',
                 expectedType: '',
                 dataSource: '',
+                toolTipText: '',
                 required: null
             }]
         });
@@ -90,7 +93,7 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
                     name='typeName'
                     value={newTicketType.typeName}
                     onChange={(e) => setNewTicketType({...newTicketType, [e.target.name]: e.target.value})}
-                    placeholder='E.g. Kit-list ammendments'
+                    placeholder='E.g. Expense Request'
                 />
             </div>
             <div className='flex flex-col gap-4 -mb-6'>
@@ -138,7 +141,7 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
                         </div>
                         
                         <div className='grid grid-cols-1 gap-2 col-span-2 '>
-                            <label className='admin-form-label' htmlFor={field.name}>Title</label>
+                            <label className='admin-form-label' htmlFor={field.name}>Label</label>
                             <input
                                 className='admin-form-control'
                                 type='text'
@@ -147,11 +150,21 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
                                 value={field.name}
                                 onChange={(e) => handleFieldChange(index, e.target.name, e.target.value)}/>
                         </div>
+                        <div className='grid grid-cols-1 gap-2 col-span-2 '>
+                            <label className='admin-form-label' htmlFor={field.name}>Tooltip text</label>
+                            <input
+                                className='admin-form-control'
+                                type='text'
+                                name='toolTipText'
+                                placeholder='Describe what this field is for'
+                                value={field.toolTipText}
+                                onChange={(e) => handleFieldChange(index, e.target.name, e.target.value)}/>
+                        </div>
                         <div className='grid grid-cols-1 gap-2'>
-                            <label className='admin-form-label' htmlFor={field.expectedType}>Expected Data Type:</label>
+                            <label className='admin-form-label' htmlFor={field.expectedType}>Expected Data Type</label>
                             <Select
                                 unstyled
-                                classNames={style1}
+                                classNames={style2}
                                 value={expectedTypeMapping.find(option => option.value === field.expectedType) || null}
                                 options={expectedTypeMapping}
                                 onChange={(selectedOption) => handleFieldChange(index, 'expectedType', selectedOption ? selectedOption.value : '')} />
@@ -159,10 +172,10 @@ export function AddTicketType ({appendTypeFunc, setShowForm, showForm }) {
                         {newTicketType.fields[index].expectedType === 'Dropdown'
                             ? (
                                 <div className='grid grid-cols-1 gap-2'>
-                                    <label className='admin-form-label' htmlFor={field.dataSource}>Data Source:</label>
+                                    <label className='admin-form-label' htmlFor={field.dataSource}>Data Source</label>
                                     <Select
                                         unstyled
-                                        classNames={style1}
+                                        classNames={style2}
                                         value={dataSources.find(option => option.value === field.dataSource) || null}
                                         options={dataSources}
                                         onChange={(selectedOption) => handleFieldChange(index, 'dataSource', selectedOption ? selectedOption.value : '')} />

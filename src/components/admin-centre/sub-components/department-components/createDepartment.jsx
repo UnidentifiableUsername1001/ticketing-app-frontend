@@ -1,18 +1,22 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { useCreateDepartment } from '../../../../hooks/department-fetch/useDepartments';
 import { AddTicketType } from './addTicketType';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
+import { ToastContext } from '../../../../context/toast-notification/ToastContext';
+import { useNavigate } from 'react-router-dom';
 
 export function CreateDepartment({overlay, setOverlay}) {
-    
-    const [formData, setFormData] = useState({
+    const { addToast } = useContext(ToastContext);
+    const navigate = useNavigate();
+    const blankForm = {
         name: '',
         ticketTypes: [],
         config: {
             assignmentStrategy: ''
         }
-    });
+    }
+    const [formData, setFormData] = useState({...blankForm});
     const { createDepartment, deptCreated, deptPending, deptError } = useCreateDepartment();
     const [showTicketType, setShowTicketType] = useState(false);
 
@@ -45,6 +49,17 @@ export function CreateDepartment({overlay, setOverlay}) {
         });
     };
 
+    const handleSubmit = async () => {
+        try {
+            await createDepartment(formData);
+            addToast({msg: `${formData.name} added!`, type: "success"});
+            setFormData({...blankForm});
+            setOverlay('');
+        } catch (e) {
+            console.error(e);
+            addToast({msg: `Error: ${e.message ?? e}`, type: "error"});
+        }
+    }
     return (
         <div className={`
             ${overlay === 'new'
@@ -243,7 +258,7 @@ export function CreateDepartment({overlay, setOverlay}) {
                 </button>
                 <button 
                     type='button'
-                    onClick={() => createDepartment(formData)} 
+                    onClick={() => handleSubmit()} 
                     className='
                         button1-no-width
                         w-20 font-bold

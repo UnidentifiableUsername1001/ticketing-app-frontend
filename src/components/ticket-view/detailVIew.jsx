@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useContext } from 'react';
 import Select from 'react-select';
 import { useNavigate, useParams } from 'react-router';
 import { useGetAllUsers } from '../../hooks/user-fetch-hooks/useUsers';
@@ -8,12 +8,13 @@ import { NewComment } from './sub-components/CommentTile';
 import { useUpdateTicketMeta, useGetTicketById } from '../../hooks/ticket-fetch/useTickets';
 import { calculateTimeElapsed } from '../../hooks/assorted/ticketConstants';
 import { statusMapping } from '../../hooks/assorted/ticketConstants';
+import { ToastContext } from '../../context/toast-notification/ToastContext';
 
 function DetailView() {
     const [draftStatus, setDraftStatus] = useState(null);
     const [draftAssignee, setDraftAssignee] = useState(null);
     const [newFollowers, setNewFollowers] = useState(null);
-
+    const { addToast } = useContext(ToastContext);
     const { allUsers, allUsersError, allUsersPending } = useGetAllUsers();
     const statusOptions = statusMapping();
 
@@ -26,14 +27,15 @@ function DetailView() {
     const decodedJwt = jwtDecode(sessionStorage.getItem('auth-token'));
     const canEditMetaData = decodedJwt.user.department === ticket?.departmentId?._id || decodedJwt.user.role === 'Admin';
 
-    const handleMetaSubmit = () => {
-
+    const handleMetaSubmit = async () => {
         let payload = {
             assignedTo: draftAssignee?.value,
             status: draftStatus?.value,
             followers: newFollowers
         };
-        updateTicket(payload);
+        await updateTicket(payload);
+        addToast({msg: `Request updated!`, type: "success"});
+        navigate('/dashboard');
     };
 
     const assignableUsers = allUsers?.filter((user) => {

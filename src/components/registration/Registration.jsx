@@ -1,10 +1,10 @@
-import React, { Fragment, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { useCompanyRegistration } from '../../hooks/registration/useCompanyRegistration';
 import { InputTile } from './sub-components/InputTile';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { useNavigate } from 'react-router-dom';
-
+import { ToastContext } from '../../context/toast-notification/ToastContext';
 
 export function Registration() {
     const [regForm, setRegForm] = useState({
@@ -46,7 +46,7 @@ export function Registration() {
             },
         }
     });
-
+    const { addToast } = useContext(ToastContext);
     const navigate = useNavigate();
 
     const [stage, setStage] = useState(1);
@@ -62,9 +62,12 @@ export function Registration() {
     const handleSubmit = async () => {
         try {
             const savedCompanyData = await companyRegFunc(regForm);
+            addToast({msg: "Welcome to Wise Tickets!", type: "success"});
+            navigate('/login');
             return savedCompanyData;
         } catch (e) {
             console.log(e);
+            addToast({msg: `Error: ${e.message ?? e}`, type: "error"});
         }
     };
 

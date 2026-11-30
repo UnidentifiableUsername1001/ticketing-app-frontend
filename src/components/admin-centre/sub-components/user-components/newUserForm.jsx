@@ -2,7 +2,7 @@ import { useState, useContext } from 'react';
 import { useGetDepartments } from '../../../../hooks/department-fetch/useDepartments';
 import { useNewUser } from '../../../../hooks/user-fetch-hooks/useUsers';
 import Select from 'react-select';
-import { style1 } from '../../../../hooks/assorted/react-select-styles';
+import { style1, style2 } from '../../../../hooks/assorted/react-select-styles';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { ToastContext } from '../../../../context/toast-notification/ToastContext';
@@ -75,14 +75,13 @@ export function NewUserForm({closeFormFunc, closeFormState, selectOptions}) {
     };
 
     const nextOrSubmit = async () => {
-
         if(group === 1) return setGroup(2)
-        
         try {
             await addUser(newFormData);
-            addToast({msg: "User added!", type: 'success'});
             closeFormFunc('');
+            addToast({msg: "User added!", type: 'success'});
             setNewFormData(blankForm);
+            setGroup(1);
         } catch (e) {
             console.error(e);
             addToast({msg: `${e.message}`, type: 'error'});
@@ -204,7 +203,7 @@ export function NewUserForm({closeFormFunc, closeFormState, selectOptions}) {
                                 ? (
                                     <Select
                                         unstyled
-                                        classNames={style1}
+                                        classNames={style2}
                                         value={newFormData[key]}
                                         options={selectOptions(key, departments)}
                                         onChange={(selectedOption) => handleExplicitChange(key, selectedOption)} 
