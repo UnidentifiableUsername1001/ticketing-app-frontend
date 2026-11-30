@@ -41,16 +41,19 @@ export function PasswordReset () {
             return setShowError("Your new password can't be your old password");
         };
 
-        await loginFunc({
-            email: resetForm.email,
-            password: resetForm.oldPassword,
-            voluntaryReset: true
-        });
+        try {
+            await loginFunc({
+                email: resetForm.email,
+                password: resetForm.oldPassword,
+                voluntaryReset: true
+            });
 
-        if (sessionStorage.getItem('auth-token')){
-            resetPassFunc(resetForm);
-        };
-
+            if (sessionStorage.getItem('auth-token')){
+                resetPassFunc(resetForm);
+            };
+        } catch (e) {
+            console.log(e.message)
+        }
     }
 
     return (

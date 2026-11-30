@@ -12,6 +12,7 @@ import CreateTicket from './components/create-ticket/createTicket';
 import DetailView from './components/ticket-view/detailVIew';
 import Navbar from './components/navbar/navbar';
 import AdminCentre from './components/admin-centre/adminCentre';
+import { Demo } from './components/demo/Demo';
 import { AdminTeams } from './components/admin-centre/sub-components/department-components/AdminTeams';
 import { AdminUsers } from './components/admin-centre/sub-components/user-components/AdminUsers';
 import { Registration } from './components/registration/Registration';
@@ -144,6 +145,7 @@ function App() {
                     <Route path='/register' element={<Registration/>} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/password-reset" element={<PasswordReset/>}/>
+                    <Route path='/demo-login' element={<Demo/>} />
                     <Route path="/homepage" element={
                         <Home />
                     } />

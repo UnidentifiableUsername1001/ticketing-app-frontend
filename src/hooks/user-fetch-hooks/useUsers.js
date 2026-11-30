@@ -179,7 +179,7 @@ function usePasswordReset () {
     const jwt = sessionStorage.getItem('auth-token');
     const mutationResult = useMutation({
         mutationFn: async (payload) => {
-            const response = await fetch(url('password-reset'), {
+            const response = await fetch(`${config.backendUrl}/api/auth/password-reset`, {
                 method: 'PUT',
                 headers: {
                     Accept: 'application/json',
@@ -207,7 +207,7 @@ function usePasswordReset () {
     });
 
     return {
-        resetPassFunc: mutationResult.mutate,
+        resetPassFunc: mutationResult.mutateAsync,
         isResetting: mutationResult.isPending,
         errorResetting: mutationResult.isError
     }
