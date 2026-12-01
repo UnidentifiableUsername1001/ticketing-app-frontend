@@ -1,18 +1,84 @@
-# React + Vite
+<h1 align="center">A simple issue tracking app built with React and Node</h1>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<h3 align="center">
+  <a href="https://wisetickets.co.uk/demo-login">[FOR RECRUITERS] Demo Login</a> |
+  <a href="https://wisetickets.co.uk/">Visit the live app</a> |
+  <a href="https://github.com/UnidentifiableUsername1001/ticketing-app-backend">View API</a>
+</h3>
 
-Currently, two official plugins are available:
+<img src="./public/assets/AppShowcase.png" alt="WiseTickets Dashboard" width="1000">
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is this and who is it for 🤷‍♀️
 
-## React Compiler
+WiseTickets takes inspiration from applications like JIRA, Zendesk , Linear, Asana and the like, providing a multi-tenant issue-tracking platform with a straight-forward set of tools to structure a company's teams and the flow of related issues.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+I'm a junior software engineer and this started as a rudimentary resume project, progressed into a real world use case for an events company, then reverted back into a resume project, yet much more sophisticated. This project is a reflection of my progression, and there's much more to come.
 
-Note: This will impact Vite dev & build performances.
+## Accessing the DEMO environment
 
-## Expanding the ESLint configuration
+I've set-up a pre-seeded environment of the app for demonstration and testing (see link above). The environment is re-seeded every month to clean things up, so please don't get too attached to anything added during your testing. 
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+You can access most features via the demo environment, but editing of the demo credentials is disabled to ensure functionality, and certain API intensive operations are disabled / restricted to prevent unwanted costs & consequences on my end, namely email notifications and S3 file storage.
+
+## Features
+
+- Client written in modern React, only functional components with hooks
+- Client styled using tailwind.css with some scss also
+- Uses a variety of libraries for complex functionality such as: 
+    - [TipTap](https://tiptap.dev/product/editor) for rich text editing
+    - [TanStack Query](https://tanstack.com/query/latest) for client API calls and cache management
+    - [React Router](https://reactrouter.com/) for app navigation and URL management
+- Simple local React state management, without redux, mobx, or similar
+- API written in ES6 using Node.js, Express.js and mongoose (MongoDB)
+
+## Setting up development environment 🛠
+
+***PLEASE NOTE:*** I elected to separate the client and API into standalone repositories due to the nature of my deployment. However, if you elect to run a mono-repo, package.json, .env and git tracking should be combined and housed in the parent directory
+
+- Create a [MongoDB](https://www.mongodb.com/cloud/atlas/register) account and set-up your cluster.
+- Create a parent directory with a name of your choosing e.g. `ticketing-app`
+- Run `git clone https://github.com/UnidentifiableUsername1001/ticketing-app-frontend.git`
+- Run `git clone https://github.com/UnidentifiableUsername1001/ticketing-app-backend.git`
+- Create an empty `.env` file in both the client and API directory, copy `/.env.example` contents into each respectively (or combine if running a mono-repo).
+- Run `npm ci` in each directory (or root directory if mono-repo)
+- `cd ticketing-app-backend; node app.js`
+- `cd ticketing-app-frontend; npm run dev`
+- App should be running on `http://localhost:3000/`
+
+## Missing features and limitations
+
+There are features missing from this application which I intend on implementing in the future. I'll list major features individually and minor features as a condensed list:
+
+### Unit/Integration tests 🧪
+
+Currently no testing but it is on the way
+
+### Accessibility & Responsiveness♿
+
+Planned for the next iteration.
+
+Not all components have properly defined [aria attributes](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA), visual focus indicators etc.  
+
+### Error handling, error boundaries and event logging
+
+I'm currently employing basic console logging to identify errors and address reactively during development. In the near future I intend to overhaul error handling app-wide by: 
+- Employing error boundaries and comprehensive messaging on the client side
+- Uniform and predictable error formatting and exchange between client and API
+
+Furthermore, implementation of a rigorous event logging service on the serverside is desired. 
+
+## Contributing
+
+I will not be accepting PR's on this repository. Feel free to fork and maintain your own version.
+
+## License
+
+[MIT](https://opensource.org/licenses/MIT)
+
+<hr>
+
+<h3 align="center">
+  <a href="https://wisetickets.co.uk/demo-login">[FOR RECRUITERS] Visit the demo environment of the app</a> |
+  <a href="https://wisetickets.co.uk/">Visit the live app</a> |
+  <a href="https://github.com/UnidentifiableUsername1001/ticketing-app-backend">View API</a>
+</h3>
