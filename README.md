@@ -12,7 +12,7 @@
 
 WiseTickets takes inspiration from applications like JIRA, Zendesk , Linear, Asana and the like, providing a multi-tenant issue-tracking platform with a straight-forward set of tools to structure a company's teams and the flow of related issues.
 
-I'm a junior software engineer and this started as a rudimentary resume project, progressed into a real world use case for an events company, then reverted back into a resume project, yet much more sophisticated. This project is a reflection of my progression, and there's much more to come.
+I'm a junior software engineer and this started as a resume project, progressed into a real world use case for an events company, and is now a standalone application that I'm proud to display. This project is a reflection of my progression, and there's much more to come.
 
 ## Accessing the DEMO environment
 
@@ -20,14 +20,20 @@ I've set-up a pre-seeded environment of the app for demonstration and testing (s
 
 You can access most features via the demo environment, but editing of the demo credentials is disabled to ensure functionality, and certain API intensive operations are disabled / restricted to prevent unwanted costs & consequences on my end, namely email notifications and S3 file storage.
 
+# Architecture
+
+<img src="./public/assets/Architecture Diagram.png" alt="WiseTickets Dashboard" width="1000">
+
 ## Features
 
-- Client written in modern React, only functional components with hooks
-- Client styled using tailwind.css with some scss also
-- Uses a variety of libraries for complex functionality such as: 
+- Multi-tenant data isolation via careful MongoDB architecture
+- Role & team based access ensuring the right users get the right information
+- AWS services native - EC2 deployment and S3 storage
+- Uses a variety of complex third-parties libraries and packages for advanced functionality such as: 
     - [TipTap](https://tiptap.dev/product/editor) for rich text editing
     - [TanStack Query](https://tanstack.com/query/latest) for client API calls and cache management
     - [React Router](https://reactrouter.com/) for app navigation and URL management
+    - [Nodmailer's](https://nodemailer.com/) SMTP library for email notifications
 - Simple local React state management, without redux, mobx, or similar
 - API written in ES6 using Node.js, Express.js and mongoose (MongoDB)
 
