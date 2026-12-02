@@ -55,6 +55,10 @@ You can access most features via the demo environment, but editing of the demo c
 
 There are features missing from this application which I intend on implementing in the future. I'll list major features individually and minor features as a condensed list:
 
+### Scaling and Architecture
+
+As described in the architectural diagram, the application is deployed on a single EC2 instance, with static content served and client API requests being fowarded via NGINX, with third party processes handled during the API request lifecycle (S3 presigning and Resend emails) rather than using a job based pattern. This is acceptable at the applications current scale, but quickly becomes insufficient in the event of increased load.
+
 ### Unit/Integration tests 🧪
 
 Currently no testing but it is on the way
@@ -84,7 +88,7 @@ I will not be accepting PR's on this repository. Feel free to fork and maintain 
 <hr>
 
 <h3 align="center">
-  <a href="https://wisetickets.co.uk/demo-login">[FOR RECRUITERS] Visit the demo environment of the app</a> |
+  <a href="https://wisetickets.co.uk/demo-login">[FOR RECRUITERS] Demo login</a> |
   <a href="https://wisetickets.co.uk/">Visit the live app</a> |
   <a href="https://github.com/UnidentifiableUsername1001/ticketing-app-backend">View API</a>
 </h3>
