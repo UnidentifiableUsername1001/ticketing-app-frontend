@@ -1,7 +1,6 @@
 // Default
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
 
 // Components
@@ -21,9 +20,10 @@ import { ToastProvider } from './context/toast-notification/ToastContext';
 import { RecentsProvider } from './context/sidebar-recents/RecentsContext';
 import { Home } from './components/homepage/homepage';
 import { ToastContainer } from './context/toast-notification/ToastContainer';
+import { ErrorBoundary } from 'react-error-boundary';
+import { QueryErrorResetBoundary } from '@tanstack/react-query';
 
 // Icons
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faComments, 
   faCircleXmark,
@@ -106,6 +106,7 @@ library.add(
 
 function App() {
 
+  const location = useLocation();
 
   return (
     <>
@@ -139,50 +140,53 @@ function App() {
             <main 
               className='flex flex-1 min-h-0 h-full overflow-hidden'>
                 <Navbar />
-                <div className='flex-1 overflow-y-auto bg-wiseGrey5'>
-                  <Routes>
-                    <Route path='/' element={<Home />} />
-                    <Route path='/register' element={<Registration/>} />
-                    <Route path="/login" element={<LoginPage />} />
-                    <Route path="/password-reset" element={<PasswordReset/>}/>
-                    <Route path='/demo-login' element={<Demo/>} />
-                    <Route path="/homepage" element={
-                        <Home />
-                    } />
-                    <Route path="/dashboard" element={
-                      <ProtectedRoute>
-                        <Dashboard />
-                      </ProtectedRoute>
-                    } />
-                    <Route path='/create-ticket' element={
-                      <ProtectedRoute>
-                        <CreateTicket />
-                      </ProtectedRoute>
-                    } />
-                    <Route path='/ticket/:ticketId' element={
-                      <ProtectedRoute>
-                        <DetailView/>
-                      </ProtectedRoute>
-                    } />
-                    <Route path='/admin-centre' element={
-                      <ProtectedRoute>
-                        <AdminCentre/>
-                      </ProtectedRoute>
-                    }>
-                      <Route path='users' element={
-                        <ProtectedRoute>
-                          <AdminUsers/>
-                        </ProtectedRoute>
-                      } />
-                      <Route path='teams' element={
-                        <ProtectedRoute>
-                          <AdminTeams/>
-                        </ProtectedRoute>
-                      } />
-                    </Route>
-                  </Routes>
-                </div>
-            
+                  <ErrorBoundary
+                    resetKeys={[location.key]}
+                  >
+                    <div className='flex-1 overflow-y-auto bg-wiseGrey5'>
+                      <Routes>
+                        <Route path='/' element={<Home />} />
+                        <Route path='/register' element={<Registration/>} />
+                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/password-reset" element={<PasswordReset/>}/>
+                        <Route path='/demo-login' element={<Demo/>} />
+                        <Route path="/homepage" element={
+                            <Home />
+                        } />
+                        <Route path="/dashboard" element={
+                          <ProtectedRoute>
+                            <Dashboard />
+                          </ProtectedRoute>
+                        } />
+                        <Route path='/create-ticket' element={
+                          <ProtectedRoute>
+                            <CreateTicket />
+                          </ProtectedRoute>
+                        } />
+                        <Route path='/ticket/:ticketId' element={
+                          <ProtectedRoute>
+                            <DetailView/>
+                          </ProtectedRoute>
+                        } />
+                        <Route path='/admin-centre' element={
+                          <ProtectedRoute>
+                            <AdminCentre/>
+                          </ProtectedRoute>
+                        }>
+                          <Route path='users' element={
+                            <ProtectedRoute>
+                              <AdminUsers/>
+                            </ProtectedRoute>
+                          } />
+                          <Route path='teams' element={
+                            <ProtectedRoute>
+                              <AdminTeams/>
+                            </ProtectedRoute>
+                          } />
+                        </Route>
+                      </Routes>
+                    </div>
+                </ErrorBoundary>
             </main>
           </div>
       </RecentsProvider>

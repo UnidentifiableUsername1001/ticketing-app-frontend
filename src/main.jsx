@@ -6,6 +6,8 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import { AuthProvider } from './context/authContext.jsx';
 import { QueryClient, QueryClientProvider, QueryCache } from '@tanstack/react-query';
 import { HttpError } from './utils/errors.js';
+import { GenericFallback } from './components/error-fallbacks/GenericFallback';
+import { ErrorBoundary } from 'react-error-boundary';
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -35,12 +37,14 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <Router>
-        <AuthProvider>
-          <App />
-        </AuthProvider>  
-      </Router>
-    </QueryClientProvider>
+    <ErrorBoundary FallbackComponent={GenericFallback} onReset={() => queryClient.clear()}>
+      <QueryClientProvider client={queryClient}>
+        <Router>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+        </Router>
+      </QueryClientProvider>
+    </ErrorBoundary>  
   </StrictMode>
 )
