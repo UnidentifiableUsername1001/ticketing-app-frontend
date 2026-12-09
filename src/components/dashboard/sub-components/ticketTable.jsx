@@ -45,6 +45,7 @@ export function TicketTable({tickets}) {
 
     return (
         <div className='overflow-auto'>
+            {someFakeVar}
             <table 
                 className='w-full text-left border-collapse'> 
                 <thead 

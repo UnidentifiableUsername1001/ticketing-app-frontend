@@ -5,6 +5,8 @@ import { useTicketSearch, useGetAllTickets, useGetTicketViewCounts } from '../..
 import { SearchBar } from './sub-components/SearchBar';
 import { ToastContext } from '../../context/toast-notification/ToastContext';
 import { useContext } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
+import { TableFallBack } from '../error-fallbacks/TableFallBack';
 
 function Dashboard() {
     const [searchParams, setSearchParams] = useSearchParams({view: 'team'});
@@ -126,30 +128,35 @@ function Dashboard() {
                                 
                         </div>
                     {/* Ticket Table */}
-                    <div 
-                        className='
-                            flex flex-col bg-white border border-wiseGrey4/20
-                            rounded-2xl p-7 row-span-2 gap-6 flex-none
-                            
-                        '
-                    >
-                        <div className='flex flex-row gap-6 justify-between'>
-                            <h1 
-                                className='
-                                    font-lato font-semibold
-                                    text-xl text-wiseGrey1
-                                '
+                    
+                        <div 
+                            className='
+                                flex flex-col bg-white border border-wiseGrey4/20
+                                rounded-2xl p-7 row-span-2 gap-6 flex-none
+                                
+                            '
+                        >
+                            <ErrorBoundary
+                                fallback={TableFallBack}
                             >
-                                {viewsText(activeView)}
-                            </h1>
-                            <SearchBar/>
+                                <div className='flex flex-row gap-6 justify-between'>
+                                    <h1 
+                                        className='
+                                            font-lato font-semibold
+                                            text-xl text-wiseGrey1
+                                        '
+                                    >
+                                        {viewsText(activeView)}
+                                    </h1>
+                                    <SearchBar/>
+                                </div>
+                                <>
+                                    <TicketTable
+                                        tickets={ticketsForTable}
+                                    />
+                                </>
+                            </ErrorBoundary>
                         </div>
-                        <>
-                            <TicketTable
-                                tickets={ticketsForTable}
-                            />
-                        </>
-                    </div>
                 </div>
                 
             </div>
