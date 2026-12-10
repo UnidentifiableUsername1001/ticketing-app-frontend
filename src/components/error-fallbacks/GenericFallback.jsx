@@ -12,14 +12,7 @@ export function GenericFallback({ error, resetErrorBoundary }) {
                     text-3xl font-lato
                 "
             >
-                There was an error during render:
-            </p>
-            <p
-                className="
-                    font-lato max-w-200
-                "
-            >
-                {getErrorMessage(error)}
+                We couldn't load this content. Please try again or navigate to a different page.
             </p>
             <button
                 className="

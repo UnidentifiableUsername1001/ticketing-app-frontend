@@ -12,16 +12,8 @@ export function TableFallBack({ error, resetErrorBoundary }) {
                     text-3xl font-lato text-wiseGrey1
                 "
             >
-                There was an error during render:
+                We couldn't load this content. Please try again or navigate to a different page.
             </p>
-            
-            <pre
-                className="
-                    font-lato
-                "
-            >
-                {getErrorMessage(error)}
-            </pre>
             <button
                 className="
                     button1-no-width

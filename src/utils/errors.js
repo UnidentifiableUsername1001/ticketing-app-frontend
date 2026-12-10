@@ -1,4 +1,4 @@
-export class HttpError extends Error {
+class HttpError extends Error {
     constructor(status, message, data = null) {
         super(message);
 
@@ -11,4 +11,8 @@ export class HttpError extends Error {
             Error.captureStackTrace(this, HttpError);
         }
     }
+}
+
+export {
+    HttpError
 }
