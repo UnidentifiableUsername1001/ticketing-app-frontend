@@ -2,7 +2,11 @@ import { getErrorMessage } from "react-error-boundary";
 
 export function TableFallBack({ error, resetErrorBoundary }) {
     return (
-        <div role="alert">
+        <div role="alert"
+            className="
+                flex flex-col gap-5
+            "
+        >
             <p
                 className="
                     text-3xl font-lato text-wiseGrey1
@@ -10,6 +14,7 @@ export function TableFallBack({ error, resetErrorBoundary }) {
             >
                 There was an error populating the data:
             </p>
+            
             <pre
                 className="
                     font-lato
@@ -20,8 +25,9 @@ export function TableFallBack({ error, resetErrorBoundary }) {
             <button
                 className="
                     button1-no-width
-                "
-                onClick={resetErrorBoundary}
+                    w-20 
+                    "
+                    onClick={resetErrorBoundary}
             >
                 Retry
             </button>

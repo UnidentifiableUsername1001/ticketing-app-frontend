@@ -4,6 +4,8 @@ import { Outlet } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDesktop, faPeopleRoof, faUsersGear } from "@fortawesome/free-solid-svg-icons";
+import { ErrorBoundary } from "react-error-boundary";
+import { GenericFallback } from "../error-fallbacks/GenericFallback";
 
 export default function AdminCentre({children}) {
 
@@ -112,51 +114,13 @@ export default function AdminCentre({children}) {
                                 h-full min-h-0 mr-10
                             `}
                     >
-                        <Outlet/>
+                        <ErrorBoundary
+                            FallbackComponent={GenericFallback}
+                        >    
+                            <Outlet/>
+                        </ErrorBoundary>    
                     </div>
                 </div>
-                
-                {/* <div className={`
-                        min-[900px]:min-w-160 mt-10
-                    `}>
-                    <ul className={`
-                            grid min-[900px]:grid-cols-2 xl:grid-cols-3 gap-5 
-                        `}>
-                        {availablePages.map((link) => (
-                            <li key={availablePages.indexOf(link)}
-                                className={`
-                                        bg-white rounded-xl border border-wiseGrey4/20
-                                        px-6 pt-6 pb-10 max-[900px]:min-w-100 flex flex-row min-[900px]:flex-col gap-3
-                                        max-[900px]:justify-between
-                                    `}
-                            >
-                                <h2
-                                    className="
-                                        font-lato font-extrabold text-xl text-wiseGrey1
-                                    "
-                                >
-                                    {link.title}
-                                </h2>
-                                <p
-                                    className="
-                                        font-lato text-wiseGrey3/90 max-[900px]:hidden
-                                    "
-                                >
-                                    {link.body}
-                                </p>
-                                <button
-                                    onClick={() => navigate(link.endpoint)}
-                                    className="
-                                        cursor-pointer px-4 py-2 w-40 rounded-lg bg-wiseRose4/35 font-lato text-sm
-                                        font-extrabold transition duration-200 hover:bg-wiseGrey4 mt-20
-                                    "
-                                >
-                                    Manage
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                </div> */}
             </div>
         </div>
     )

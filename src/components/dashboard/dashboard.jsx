@@ -137,7 +137,7 @@ function Dashboard() {
                             '
                         >
                             <ErrorBoundary
-                                fallback={TableFallBack}
+                                FallbackComponent={TableFallBack}
                             >
                                 <div className='flex flex-row gap-6 justify-between'>
                                     <h1 

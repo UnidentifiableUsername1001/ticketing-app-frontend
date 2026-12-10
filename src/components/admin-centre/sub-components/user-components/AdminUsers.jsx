@@ -8,6 +8,8 @@ import { NewUserForm } from './newUserForm';
 import { UpdateUserForm } from './updateUserForm';
 import { ToastContext } from '../../../../context/toast-notification/ToastContext';
 import { BulkUpdateForm } from './BulkUpdateForm';
+import { AdminUserFallback } from '../../../error-fallbacks/AdminUserFallback';
+import { ErrorBoundary } from 'react-error-boundary';
 
 export function AdminUsers() {
     const { addToast } = useContext(ToastContext);
@@ -158,32 +160,43 @@ export function AdminUsers() {
                         }
                     `}
             >
-                <NewUserForm
-                    closeFormFunc={setFormOverlay}
-                    closeFormState={formOverlay}
-                    selectOptions={selectOptions}
-                />
-                {!selectUser
-                    ? (<>
-                    
-                    </>)
-                    : (<>
-                        <UpdateUserForm 
-                            closeFormFunc={setFormOverlay}
-                            userData={selectUser}
-                            closeFormState={formOverlay}
-                            selectOptions={selectOptions}
-                        />
-                    </>)
-                }
-                <BulkUpdateForm
-                    closeFormFunc={setFormOverlay}
-                    closeFormState={formOverlay}
-                    selectOptions={selectOptions}
-                    users={bulkUser}
-                    setUsers={setBulkUser}
-                />
-                
+                <ErrorBoundary
+                    FallbackComponent={AdminUserFallback}
+                    onReset={(details) => {
+                        setFormOverlay('');                        
+                        setSearchQuery('');
+                        setSelectUser(null);
+                        setBulkUser([]);
+                        setIsFocused(false);
+                        setAllSelected(false);
+                    }}
+                >
+                    <NewUserForm
+                        closeFormFunc={setFormOverlay}
+                        closeFormState={formOverlay}
+                        selectOptions={selectOptions}
+                    />
+                    {!selectUser
+                        ? (<>
+                        
+                        </>)
+                        : (<>
+                            <UpdateUserForm 
+                                closeFormFunc={setFormOverlay}
+                                userData={selectUser}
+                                closeFormState={formOverlay}
+                                selectOptions={selectOptions}
+                            />
+                        </>)
+                    }
+                    <BulkUpdateForm
+                        closeFormFunc={setFormOverlay}
+                        closeFormState={formOverlay}
+                        selectOptions={selectOptions}
+                        users={bulkUser}
+                        setUsers={setBulkUser}
+                    />
+                </ErrorBoundary>
             </div>
             <div
                 className={`

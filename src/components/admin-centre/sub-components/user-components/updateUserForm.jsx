@@ -113,7 +113,7 @@ export function UpdateUserForm({userData, closeFormFunc, closeFormState, roleOpt
                     : 'hidden'
                 }
             bg-white w-150 mx-auto rounded-xl border border-wiseGrey4/25
-            p-7 font-lato grid grid-rows-[auto_1fr] gap-5 relative -top-20 shadow-xl
+            p-7 font-lato grid grid-rows-[auto_1fr] gap-5 relative top-20 shadow-xl
         `}>
             <div
 
