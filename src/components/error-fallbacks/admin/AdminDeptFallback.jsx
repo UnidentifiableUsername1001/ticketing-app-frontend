@@ -1,20 +1,21 @@
 import { getErrorMessage } from "react-error-boundary";
 
-export function AdminUserFallback({ error, resetErrorBoundary }) {
+export function AdminDeptFallback({ error, resetErrorBoundary }) {
     return (
         <div role="alert"
             className="
-                bg-white w-150 mx-auto rounded-xl border border-wiseGrey4/25
-                p-7 font-lato grid grid-rows-[auto_1fr] gap-5 relative top-20 shadow-xl
+                absolute inset-0 z-40 bg-white rounded-2xl
+                border-l border-wiseGrey4/50 h-full shadow-[-5px_0_10px_-9px]
+                p-7 flex flex-col gap-5
                 
             "
         >
             <p
                 className="
-                    text-3xl font-lato text-wiseGrey1
+                    text-2xl font-lato text-wiseGrey1
                 "
             >
-                There was an error populating the data:
+                There was an error during render:
             </p>
             
             <pre

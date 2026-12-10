@@ -12,7 +12,7 @@ export function TableFallBack({ error, resetErrorBoundary }) {
                     text-3xl font-lato text-wiseGrey1
                 "
             >
-                There was an error populating the data:
+                There was an error during render:
             </p>
             
             <pre

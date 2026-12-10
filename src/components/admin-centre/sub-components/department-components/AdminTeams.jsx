@@ -5,6 +5,8 @@ import { useGetDepartments } from '../../../../hooks/department-fetch/useDepartm
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faCirclePlus, faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { ToastContext } from '../../../../context/toast-notification/ToastContext';
+import { ErrorBoundary } from 'react-error-boundary';
+import { AdminDeptFallback } from '../../../error-fallbacks/admin/AdminDeptFallback';
 
 export function AdminTeams() {
     const { departments, departmentsPending, errorGetting } = useGetDepartments();
@@ -154,34 +156,46 @@ export function AdminTeams() {
                         min-h-0 h-full flex flex-col gap-10
                     `}
             >
-                <div
-                    className={`
-                        ${formOverlay !== ''
-                            ? `absolute inset-0 z-40 bg-white rounded-2xl
-                            border-l border-wiseGrey4/50 h-full shadow-[-5px_0_10px_-9px]
-                                
-                            `
-                            : 'hidden'
-                        }
-                    `}
+                <ErrorBoundary
+                    FallbackComponent={AdminDeptFallback}
+                    onReset={(details) => {
+                        setAllSelected(false)
+                        setIsFocused(false)
+                        setFormOverlay('')
+                        setBulkTypes([])
+                        setSelectedReqType(null)
+                        setSelectedDept(null);
+                    }}
                 >
-                    <CreateDepartment
-                        overlay={formOverlay}
-                        setOverlay={setFormOverlay}
-                    />
-                    {/* Only render update form if a department selected and formOverlay set to edit */}
-                    {formOverlay === 'edit'
-                        ? (<>
-                            <EditDepartment
-                                targetDept={activeDept}
-                                setOverlay={setFormOverlay}
-                            />
-                        </>)
-                        : (<>
-                            
-                        </>)
-                    }
-                </div>
+                    <div
+                        className={`
+                            ${formOverlay !== ''
+                                ? `absolute inset-0 z-40 bg-white rounded-2xl
+                                border-l border-wiseGrey4/50 h-full shadow-[-5px_0_10px_-9px]
+                                    
+                                `
+                                : 'hidden'
+                            }
+                        `}
+                    >
+                        <CreateDepartment
+                            overlay={formOverlay}
+                            setOverlay={setFormOverlay}
+                        />
+                        {/* Only render update form if a department selected and formOverlay set to edit */}
+                        {formOverlay === 'edit'
+                            ? (<>
+                                <EditDepartment
+                                    targetDept={activeDept}
+                                    setOverlay={setFormOverlay}
+                                />
+                            </>)
+                            : (<>
+                                
+                            </>)
+                        }
+                    </div>
+                </ErrorBoundary>
                 <div
                     className='
                         flex flex-col gap-2 shrink-0

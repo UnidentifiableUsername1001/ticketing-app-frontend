@@ -8,7 +8,7 @@ import { NewUserForm } from './newUserForm';
 import { UpdateUserForm } from './updateUserForm';
 import { ToastContext } from '../../../../context/toast-notification/ToastContext';
 import { BulkUpdateForm } from './BulkUpdateForm';
-import { AdminUserFallback } from '../../../error-fallbacks/AdminUserFallback';
+import { AdminUserFallback } from '../../../error-fallbacks/admin/AdminUserFallback';
 import { ErrorBoundary } from 'react-error-boundary';
 
 export function AdminUsers() {

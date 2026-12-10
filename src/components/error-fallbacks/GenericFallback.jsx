@@ -8,7 +8,7 @@ export function GenericFallback({ error, resetErrorBoundary }) {
                     text-3xl font-lato
                 "
             >
-                Something went wrong:
+                There was an error during render:
             </p>
             <pre
                 className="
