@@ -8,10 +8,8 @@ import { calculateTimeElapsed } from '../../../hooks/assorted/ticketConstants';
 export function NewComment({mentionsStateFunc, ticketData}) {
 
     const [searchParams, setSearchParams] = useSearchParams();
-
     const [showCommentInput, setShowCommentInput] = useState(false);
     const [newComment, setNewComment] = useState(null);
-    
     const { comments, isGettingComments, errorGettingComments } = useGetComments(searchParams);
     const { addComment, isAdding, errorAdding, commentAdded } = useAddComment();
 
@@ -166,7 +164,7 @@ export function NewComment({mentionsStateFunc, ticketData}) {
                             </>) : (<></>)}
                         </div>
                     )) : (
-                        <div className='text-wiseGrey4'>
+                        <div className='text-wiseGrey4 p-4'>
                             No comments to show...
                         </div>
                     )}

@@ -21,7 +21,7 @@ import { RecentsProvider } from './context/sidebar-recents/RecentsContext';
 import { Home } from './components/homepage/homepage';
 import { ToastContainer } from './context/toast-notification/ToastContainer';
 import { ErrorBoundary } from 'react-error-boundary';
-import { QueryErrorResetBoundary } from '@tanstack/react-query';
+import { GenericFallback } from './components/error-fallbacks/GenericFallback';
 
 // Icons
 import { library } from '@fortawesome/fontawesome-svg-core';
@@ -140,10 +140,11 @@ function App() {
             <main 
               className='flex flex-1 min-h-0 h-full overflow-hidden'>
                 <Navbar />
-                  <ErrorBoundary
-                    resetKeys={[location.key]}
-                  >
-                    <div className='flex-1 overflow-y-auto bg-wiseGrey5'>
+                  <div className='flex-1 overflow-y-auto bg-wiseGrey5'>
+                    <ErrorBoundary
+                      resetKeys={[location.key]}
+                      FallbackComponent={GenericFallback}
+                    >
                       <Routes>
                         <Route path='/' element={<Home />} />
                         <Route path='/register' element={<Registration/>} />
@@ -185,8 +186,8 @@ function App() {
                           } />
                         </Route>
                       </Routes>
-                    </div>
-                </ErrorBoundary>
+                    </ErrorBoundary>
+                  </div>
             </main>
           </div>
       </RecentsProvider>

@@ -22,6 +22,7 @@ function DetailView() {
     const params = useParams();
 
     const { ticket, isGettingTicket, ticketFetchError } = useGetTicketById(params.ticketId);
+    const logTicket = ticket ?? "Nothing";
     const { updateTicket, ticketUpdating, ticketUpdated, errorUpdatingTicket } = useUpdateTicketMeta()
 
     const decodedJwt = jwtDecode(sessionStorage.getItem('auth-token'));
@@ -142,7 +143,7 @@ function DetailView() {
                         <h3 className='font-lato font-semibold text-xl shrink-0'>Conversation</h3>
                         <div
                             className='
-                                border border-wiseGrey4/50 rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden
+                                rounded-lg flex flex-col flex-1 min-h-0 overflow-hidden
                                 pt-4
                             '
                         >
@@ -212,7 +213,7 @@ function DetailView() {
                                                 <Select
                                                 unstyled
                                                 value={draftAssignee}
-                                                placeholder={ticket?.assignedTo ?? 'Unassigned'}
+                                                placeholder={ticket?.assignedTo ? ticket.assignedTo.firstName + " " + ticket.assignedTo.lastName : 'Unassigned'}
                                                 options={assignableUsers?.map((user) => {
                                                     if(user?.departmentId?._id === ticket?.departmentId?._id) {
                                                         return {

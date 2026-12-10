@@ -10,9 +10,7 @@ export function TicketTable({tickets}) {
     const navigate = useNavigate();
 
     const goToTicket = (ticketObj) => {
-
         addRecent(ticketObj);
-
         navigate(`/ticket/${ticketObj._id}`);
     };
 
