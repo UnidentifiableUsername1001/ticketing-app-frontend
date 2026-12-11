@@ -7,6 +7,7 @@ import { faBars, faCirclePlus, faPenToSquare, faTrash } from '@fortawesome/free-
 import { ToastContext } from '../../../../context/toast-notification/ToastContext';
 import { ErrorBoundary } from 'react-error-boundary';
 import { AdminDeptFallback } from '../../../error-fallbacks/admin/AdminDeptFallback';
+import { SuspendedTable } from '../../../re-usable/suspended-fallback/SuspendedTable';
 
 export function AdminTeams() {
     const { departments, departmentsPending, errorGetting } = useGetDepartments();
@@ -288,152 +289,173 @@ export function AdminTeams() {
                         border border-wiseGrey4/25 h-full
                     '
                 >
-                    <table
-                        className='w-full text-left border-collapse'
-                    >
-                        <thead
-                            className='bg-wiseRose4/25 sticky'
-                        >
-                            <tr
-                                className='text-wiseGrey3 font-lato *:shrink-0'
+                    {departmentsPending
+                        ? (
+                            <SuspendedTable
+                                numOfCols={4}
+                                numOfRows={7}
+                            />
+                        )
+                        : errorGetting
+                        ? (
+                            <div
+                                className='
+                                    w-full text-2xl font-lato
+                                '
                             >
-                                <th
-                                    className='
-                                        px-4 py-2 flex flex-row gap-3 w-40
-                                    '
+                                There was an error retrieving this data. Please consult your admin for support
+                            </div>
+                        )
+                        : (
+                            <table
+                                className='w-full text-left border-collapse'
+                            >
+                                <thead
+                                    className='bg-wiseRose4/25 sticky'
                                 >
-                                    <input
-                                        type='checkbox'
-                                        checked={allSelected}
-                                        className=' w-5 h-5 accent-wiseRose4'
-                                        onChange={() => selectAll()}
-                                    />
-                                    Select All
-                                </th>
-                                <th
-                                    className='
-                                        px-3 py-2
-                                    '
+                                    <tr
+                                        className='text-wiseGrey3 font-lato *:shrink-0'
+                                    >
+                                        <th
+                                            className='
+                                                px-4 py-2 flex flex-row gap-3 w-40
+                                            '
+                                        >
+                                            <input
+                                                type='checkbox'
+                                                checked={allSelected}
+                                                className=' w-5 h-5 accent-wiseRose4'
+                                                onChange={() => selectAll()}
+                                            />
+                                            Select All
+                                        </th>
+                                        <th
+                                            className='
+                                                px-3 py-2
+                                            '
+                                        >
+                                            Request Name
+                                        </th>
+                                        <th
+                                            className='
+                                                px-3 py-2
+                                            '
+                                        >
+                                            Custom Fields  
+                                        </th>
+                                        <th
+                                            className='
+                                                px-3 py-2
+                                            '
+                                        >
+                                            Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody
+                                    className='overflow-y-auto'
+                                    ref={containerRef}
                                 >
-                                    Request Name
-                                </th>
-                                <th
-                                    className='
-                                        px-3 py-2
-                                    '
-                                >
-                                    Custom Fields  
-                                </th>
-                                <th
-                                    className='
-                                        px-3 py-2
-                                    '
-                                >
-                                    Actions
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody
-                            className='overflow-y-auto'
-                            ref={containerRef}
-                        >
-                            {activeDept?.ticketTypes?.length !== 0 ? (
-                                <>
-                                    {activeDept?.ticketTypes?.map((type, index) => (
-                                        <tr key={index}  
-                                            className={`
-                                                border-b-2 border-wiseGrey4/35 
-                                                *:shrink-0 transition-all
-                                                ${bulkTypes?.includes(type) || allSelected
-                                                    ? 'bg-wiseRose3/20'
-                                                    : ''
-                                                }
-                                            `}
-                                            >
-                                            <td className='py-4 px-4'>
-                                                <input
-                                                    type='checkbox'
-                                                    checked={allSelected || bulkTypes.includes(type)}
-                                                    className='
-                                                            
-                                                        w-5 h-5 accent-wiseRose4
-                                                    '
-                                                    onChange={() => singleCheckSelect(type)}
-                                                />
-                                            </td>
-                                            <td 
-                                                className='
-                                                    py-2 px-3
-                                                    font-semibold         
-                                            '>
-                                                {type.typeName}
-                                            </td>
-                                            <td className='py-2 px-3 flex flex-row gap-1'>
-                                                {type.fields.map((field, index) => (
-                                                    <span
-                                                        key={index}
-                                                        className='
-                                                            text-wiseGrey2
-                                                        '
-                                                    >
-                                                        {field.name}
-                                                        {type.fields.length === index + 1
-                                                            ? ''
-                                                            : ' ,'
-                                                        }
-                                                    </span>
-                                                ))}
-                                            </td>
-                                            <td 
-                                                className='py-2 px-3 relative'
-                                            >
-                                                <FontAwesomeIcon
-                                                    icon={faBars}
-                                                    onClick={() => hamburgerClick(type)}
-                                                    className='
-                                                        cursor-pointer transition-all hover:scale-110
-                                                        text-wiseGrey1
-                                                    ' 
-                                                />
-                                                <div
+                                    {activeDept?.ticketTypes?.length !== 0 ? (
+                                        <>
+                                            {activeDept?.ticketTypes?.map((type, index) => (
+                                                <tr key={index}  
                                                     className={`
-                                                        absolute bg-white border border-wiseGrey4/30 shadow-md z-50
-                                                        flex flex-col rounded-md min-w-fit left-10 top-2
-                                                        ${isFocused && selectedReqType?.typeName === type?.typeName
-                                                            ? ''
-                                                            : 'hidden'
+                                                        border-b-2 border-wiseGrey4/35 
+                                                        *:shrink-0 transition-all
+                                                        ${bulkTypes?.includes(type) || allSelected
+                                                            ? 'bg-wiseRose3/20'
+                                                            : ''
                                                         }
                                                     `}
-                                                >
-                                                    {actions.map((action, index) => (
-                                                        <p 
-                                                            key={index}
-                                                            onClick={() => action.function(type)}
+                                                    >
+                                                    <td className='py-4 px-4'>
+                                                        <input
+                                                            type='checkbox'
+                                                            checked={allSelected || bulkTypes.includes(type)}
                                                             className='
-                                                                border-b border-wiseGrey4/40 hover:bg-wiseRose5
-                                                                p-2 transition-all cursor-pointer text-sm font-semibold
+                                                                    
+                                                                w-5 h-5 accent-wiseRose4
                                                             '
+                                                            onChange={() => singleCheckSelect(type)}
+                                                        />
+                                                    </td>
+                                                    <td 
+                                                        className='
+                                                            py-2 px-3
+                                                            font-semibold         
+                                                    '>
+                                                        {type.typeName}
+                                                    </td>
+                                                    <td className='py-2 px-3 flex flex-row gap-1'>
+                                                        {type.fields.map((field, index) => (
+                                                            <span
+                                                                key={index}
+                                                                className='
+                                                                    text-wiseGrey2
+                                                                '
+                                                            >
+                                                                {field.name}
+                                                                {type.fields.length === index + 1
+                                                                    ? ''
+                                                                    : ' ,'
+                                                                }
+                                                            </span>
+                                                        ))}
+                                                    </td>
+                                                    <td 
+                                                        className='py-2 px-3 relative'
+                                                    >
+                                                        <FontAwesomeIcon
+                                                            icon={faBars}
+                                                            onClick={() => hamburgerClick(type)}
+                                                            className='
+                                                                cursor-pointer transition-all hover:scale-110
+                                                                text-wiseGrey1
+                                                            ' 
+                                                        />
+                                                        <div
+                                                            className={`
+                                                                absolute bg-white border border-wiseGrey4/30 shadow-md z-50
+                                                                flex flex-col rounded-md min-w-fit left-10 top-2
+                                                                ${isFocused && selectedReqType?.typeName === type?.typeName
+                                                                    ? ''
+                                                                    : 'hidden'
+                                                                }
+                                                            `}
                                                         >
-                                                            {action.title}
-                                                        </p>
-                                                    ))}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </>    
-                                ) : (<>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td className='py-10'>Add a request type to this department and it will show here</td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
-                                </>)
-                            }
-                        </tbody>
-                    </table>
+                                                            {actions.map((action, index) => (
+                                                                <p 
+                                                                    key={index}
+                                                                    onClick={() => action.function(type)}
+                                                                    className='
+                                                                        border-b border-wiseGrey4/40 hover:bg-wiseRose5
+                                                                        p-2 transition-all cursor-pointer text-sm font-semibold
+                                                                    '
+                                                                >
+                                                                    {action.title}
+                                                                </p>
+                                                            ))}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </>    
+                                        ) : (<>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td className='py-10'>Add a request type to this department and it will show here</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </>)
+                                    }
+                                </tbody>
+                            </table>
+                        )
+                    }
+                    
                 </div>
             </div>
         </div>

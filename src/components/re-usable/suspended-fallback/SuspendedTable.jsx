@@ -1,4 +1,4 @@
-export function SuspendedTable() {
+export function SuspendedTable({numOfCols, numOfRows}) {
     return (
         <div
             className='
@@ -11,7 +11,7 @@ export function SuspendedTable() {
                     py-3 px-4 gap-4
                 '
             >
-                {Array.from({length: 6}, (_, i) => i + 1).map((item, index) => (
+                {Array.from({length: numOfCols}, (_, i) => i + 1).map((item, index) => (
                     <div
                         key={index}
                         className='
@@ -27,7 +27,7 @@ export function SuspendedTable() {
                     flex flex-col gap-4
                 '
             >
-                {Array.from({length: 7}, (_, i) => i + 1).map((item, index) => (
+                {Array.from({length: numOfRows}, (_, i) => i + 1).map((item, index) => (
                     <div
                         key={index}
                         className='

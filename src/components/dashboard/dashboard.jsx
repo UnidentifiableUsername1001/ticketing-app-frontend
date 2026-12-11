@@ -160,7 +160,10 @@ function Dashboard() {
                                     isGettingTickets || searching
                                     ? (
                                         <>
-                                            <SuspendedTable/>
+                                            <SuspendedTable
+                                                numOfCols={6}
+                                                numOfRows={7}
+                                            />
                                         </>
                                     ) 
                                     : (

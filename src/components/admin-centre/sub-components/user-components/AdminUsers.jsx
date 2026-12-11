@@ -10,6 +10,7 @@ import { ToastContext } from '../../../../context/toast-notification/ToastContex
 import { BulkUpdateForm } from './BulkUpdateForm';
 import { AdminUserFallback } from '../../../error-fallbacks/admin/AdminUserFallback';
 import { ErrorBoundary } from 'react-error-boundary';
+import { SuspendedTable } from '../../../re-usable/suspended-fallback/SuspendedTable';
 
 export function AdminUsers() {
     const { addToast } = useContext(ToastContext);
@@ -292,162 +293,183 @@ export function AdminUsers() {
                             h-full min-h-0 self-start border border-wiseGrey4/30 
                 '
             >
-                <table
-                    className='w-full text-left border-collapse'
-                >
-                    <thead
-                        className='bg-wiseRose4/25 sticky'
-                    >
-                        <tr
-                            className='text-wiseGrey3 font-lato *:shrink-0'
+                {allUsersPending || updatingUser || deletingUser
+                    ? (
+                        <SuspendedTable
+                            numOfCols={6}
+                            numOfRows={8}
+                        />
+                    )
+                    : allUsersError 
+                    ? (<>
+                        <div
+                            className='
+                                w-full text-2xl font-lato
+                            '
                         >
-                            <th
-                                className='
-                                    px-4 py-2 flex flex-row gap-3 w-40
-                                '
+                            There was an error retrieving this data. Please refresh the page or consult your admin for support.
+                        </div>
+                    </>)
+                    : (
+                        <table
+                            className='w-full text-left border-collapse'
+                        >
+                            <thead
+                                className='bg-wiseRose4/25 sticky'
                             >
-                                <input
-                                    type='checkbox'
-                                    checked={allSelected}
-                                    className=' w-5 h-5 accent-wiseRose4'
-                                    onChange={() => selectAll()}
-                                />
-                                Select All
-                            </th>
-                            <th
-                                className='
-                                    px-3 py-2
-                                '
+                                <tr
+                                    className='text-wiseGrey3 font-lato *:shrink-0'
+                                >
+                                    <th
+                                        className='
+                                            px-4 py-2 flex flex-row gap-3 w-40
+                                        '
+                                    >
+                                        <input
+                                            type='checkbox'
+                                            checked={allSelected}
+                                            className=' w-5 h-5 accent-wiseRose4'
+                                            onChange={() => selectAll()}
+                                        />
+                                        Select All
+                                    </th>
+                                    <th
+                                        className='
+                                            px-3 py-2
+                                        '
+                                    >
+                                        Name
+                                    </th>
+                                    <th
+                                        className='
+                                            px-3 py-2
+                                        '
+                                    >
+                                        Email  
+                                    </th>
+                                    <th
+                                        className='
+                                            px-3 py-2
+                                        '
+                                    >
+                                        Department
+                                    </th>
+                                    <th
+                                        className='
+                                            px-3 py-2
+                                        '
+                                    >
+                                        Role
+                                    </th>
+                                    <th
+                                        className='
+                                            px-3 py-2
+                                        '
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                className='overflow-y-auto'
+                                ref={containerRef}
                             >
-                                Name
-                            </th>
-                            <th
-                                className='
-                                    px-3 py-2
-                                '
-                            >
-                                Email  
-                            </th>
-                            <th
-                                className='
-                                    px-3 py-2
-                                '
-                            >
-                                Department
-                            </th>
-                            <th
-                                className='
-                                    px-3 py-2
-                                '
-                            >
-                                Role
-                            </th>
-                            <th
-                                className='
-                                    px-3 py-2
-                                '
-                            >
-                                Actions
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody
-                        className='overflow-y-auto'
-                        ref={containerRef}
-                    >
-                        {allUsers?.length !== 0 ? (
-                            <>
-                                {allUsers?.map((user, index) => (
-                                    <tr key={index}  
-                                        className={`
-                                            border-b-2 border-wiseGrey4/35 
-                                            *:shrink-0 transition-all
-                                            ${bulkUser?.includes(user) || allSelected
-                                                ? 'bg-wiseRose3/20'
-                                                : ''
-                                            }
-                                        `}
-                                        >
-                                        <td className='py-4 px-4'>
-                                            <input
-                                                type='checkbox'
-                                                checked={allSelected || bulkUser.includes(user)}
-                                                className='
-                                                     
-                                                    w-5 h-5 accent-wiseRose4
-                                                '
-                                                onChange={() => singleCheckSelect(user)}
-                                            />
-                                        </td>
-                                        <td 
-                                            className='
-                                                py-2 px-3
-                                                font-semibold         
-                                        '>
-                                            {user?.firstName + ' ' + user?.lastName}
-                                            
-                                        </td>
-                                        <td className='py-2 px-3'>
-                                            {user?.email}
-                                        </td>
-                                        <td className='py-2 px-3'>
-                                            {user?.departmentId?.name }
-                                        </td>
-                                        <td className='py-2 px-3'>
-                                            {user?.role}
-                                        </td>
-                                        <td 
-                                            className='py-2 px-3 relative'
-                                            
-                                            
-                                        >
-                                            <FontAwesomeIcon
-                                                icon={faBars}
-                                                onClick={() => hamburgerClick(user)}
-                                                className='
-                                                    cursor-pointer transition-all hover:scale-110
-                                                    text-wiseGrey1
-                                                ' 
-                                            />
-                                            <div
+                                {allUsers?.length !== 0 ? (
+                                    <>
+                                        {allUsers?.map((user, index) => (
+                                            <tr key={index}  
                                                 className={`
-                                                    absolute bg-white border border-wiseGrey4/30 shadow-md z-50
-                                                    flex flex-col rounded-md min-w-fit top-5 -right-3
-                                                    ${isFocused && selectUser?._id === user?._id
-                                                        ? ''
-                                                        : 'hidden'
+                                                    border-b-2 border-wiseGrey4/35 
+                                                    *:shrink-0 transition-all
+                                                    ${bulkUser?.includes(user) || allSelected
+                                                        ? 'bg-wiseRose3/20'
+                                                        : ''
                                                     }
                                                 `}
-                                            >
-                                                {actions.map((action, index) => (
-                                                    <p 
-                                                        key={index}
-                                                        onClick={() => action.function(user)}
+                                                >
+                                                <td className='py-4 px-4'>
+                                                    <input
+                                                        type='checkbox'
+                                                        checked={allSelected || bulkUser.includes(user)}
                                                         className='
-                                                            border-b border-wiseGrey4/40 hover:bg-wiseRose5
-                                                            p-2 transition-all cursor-pointer text-sm font-semibold
+                                                            
+                                                            w-5 h-5 accent-wiseRose4
                                                         '
+                                                        onChange={() => singleCheckSelect(user)}
+                                                    />
+                                                </td>
+                                                <td 
+                                                    className='
+                                                        py-2 px-3
+                                                        font-semibold         
+                                                '>
+                                                    {user?.firstName + ' ' + user?.lastName}
+                                                    
+                                                </td>
+                                                <td className='py-2 px-3'>
+                                                    {user?.email}
+                                                </td>
+                                                <td className='py-2 px-3'>
+                                                    {user?.departmentId?.name }
+                                                </td>
+                                                <td className='py-2 px-3'>
+                                                    {user?.role}
+                                                </td>
+                                                <td 
+                                                    className='py-2 px-3 relative'
+                                                    
+                                                    
+                                                >
+                                                    <FontAwesomeIcon
+                                                        icon={faBars}
+                                                        onClick={() => hamburgerClick(user)}
+                                                        className='
+                                                            cursor-pointer transition-all hover:scale-110
+                                                            text-wiseGrey1
+                                                        ' 
+                                                    />
+                                                    <div
+                                                        className={`
+                                                            absolute bg-white border border-wiseGrey4/30 shadow-md z-50
+                                                            flex flex-col rounded-md min-w-fit top-5 -right-3
+                                                            ${isFocused && selectUser?._id === user?._id
+                                                                ? ''
+                                                                : 'hidden'
+                                                            }
+                                                        `}
                                                     >
-                                                        {action.title}
-                                                    </p>
-                                                ))}
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </>    
-                            ) : (<>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td className='py-10'>No tickets to show in this view</td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-                            </>)
-                        }
-                    </tbody>
-                </table>
+                                                        {actions.map((action, index) => (
+                                                            <p 
+                                                                key={index}
+                                                                onClick={() => action.function(user)}
+                                                                className='
+                                                                    border-b border-wiseGrey4/40 hover:bg-wiseRose5
+                                                                    p-2 transition-all cursor-pointer text-sm font-semibold
+                                                                '
+                                                            >
+                                                                {action.title}
+                                                            </p>
+                                                        ))}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </>    
+                                    ) : (<>
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td className='py-10'>No tickets to show in this view</td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </>)
+                                }
+                            </tbody>
+                        </table>
+                    )
+                }
+                
             </div>
         </div>
     )
