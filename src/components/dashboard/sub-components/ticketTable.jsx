@@ -14,14 +14,6 @@ export function TicketTable({tickets}) {
         navigate(`/ticket/${ticketObj._id}`);
     };
 
-    const headerHover = (bool) => {
-        if(bool === true) {
-            return 'opacity-100';
-        }
-        
-        return 'opacity-0'
-    }
-
     const colorRender = (status) => {
         if (status === 'Open') 
             return (
@@ -61,7 +53,6 @@ export function TicketTable({tickets}) {
                         <th className='py-3 px-4'>
                             Team
                         </th>
-
                         <th className='py-3 px-4'>
                             Assignee
                         </th>

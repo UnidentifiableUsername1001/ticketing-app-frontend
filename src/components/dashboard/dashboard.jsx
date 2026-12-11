@@ -7,21 +7,21 @@ import { ToastContext } from '../../context/toast-notification/ToastContext';
 import { useContext } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { TableFallBack } from '../error-fallbacks/TableFallBack';
+import { SuspendedTable } from '../re-usable/suspended-fallback/SuspendedTable';
 
 function Dashboard() {
     const [searchParams, setSearchParams] = useSearchParams({view: 'team'});
     const activeView = searchParams.get('view');
     const { addToast } = useContext(ToastContext);
-
     const { searchData, searching, searchError } = useTicketSearch(searchParams);
     const { counts, countError, counting } = useGetTicketViewCounts(); 
     const { isGettingTickets, tickets, errorGettingTickets } = useGetAllTickets();
     const decodedJwt = jwtDecode(sessionStorage.getItem('auth-token'));
 
-    const ticketsForTable = activeView === 'team' ? tickets : searchData.results;
+    const ticketsForTable = activeView === 'team' ? tickets : searchData?.results;
 
     const views = ['team', 'assigned', 'raisedByUser', 'closed'];
-    const viewsText = (view, seq) => {
+    const viewsText = (view) => {
         return view === 'team' 
         ? "All Open Issues"
         : view === 'assigned'
@@ -46,7 +46,10 @@ function Dashboard() {
             status: ['Open', 'In progress'] 
         }
         : { view: 'closed', status: 'Closed' }
-    }
+    };
+
+
+    const pendingTest = true
 
     return (
         <div className='bg-wiseRose5/25 h-full min-w-275'>
@@ -138,6 +141,9 @@ function Dashboard() {
                         >
                             <ErrorBoundary
                                 FallbackComponent={TableFallBack}
+                                onReset={(details) => {
+                                    setSearchParams({view: 'team'})
+                                }}
                             >
                                 <div className='flex flex-row gap-6 justify-between'>
                                     <h1 
@@ -150,11 +156,22 @@ function Dashboard() {
                                     </h1>
                                     <SearchBar/>
                                 </div>
-                                <>
-                                    <TicketTable
-                                        tickets={ticketsForTable}
-                                    />
-                                </>
+                                {//isGettingTickets
+                                    isGettingTickets || searching
+                                    ? (
+                                        <>
+                                            <SuspendedTable/>
+                                        </>
+                                    ) 
+                                    : (
+                                    <>
+                                        <TicketTable
+                                            tickets={ticketsForTable}
+                                        />
+                                    </>
+                                    )
+                                }
+                                
                             </ErrorBoundary>
                         </div>
                 </div>
