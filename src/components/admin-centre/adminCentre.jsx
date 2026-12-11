@@ -7,12 +7,12 @@ import { faDesktop, faPeopleRoof, faUsersGear } from "@fortawesome/free-solid-sv
 import { ErrorBoundary } from "react-error-boundary";
 import { GenericFallback } from "../error-fallbacks/GenericFallback";
 
-export default function AdminCentre({children}) {
+export default function AdminCentre() {
 
     const decoded = jwtDecode(sessionStorage.getItem('auth-token'));
     const navigate = useNavigate();
     const [selectedTab, setSelectedTab] = useState({
-            title: 'People & access',
+            title: 'People & Access',
             body: 'Invite users and manage workspace access.',
             icon: faUsersGear,
             endpoint: '/admin-centre/users'
