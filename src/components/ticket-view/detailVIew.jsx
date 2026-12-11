@@ -17,14 +17,10 @@ function DetailView() {
     const { addToast } = useContext(ToastContext);
     const { allUsers, allUsersError, allUsersPending } = useGetAllUsers();
     const statusOptions = statusMapping();
-
     const navigate = useNavigate();
     const params = useParams();
-
     const { ticket, isGettingTicket, ticketFetchError } = useGetTicketById(params.ticketId);
-    const logTicket = ticket ?? "Nothing";
     const { updateTicket, ticketUpdating, ticketUpdated, errorUpdatingTicket } = useUpdateTicketMeta()
-
     const decodedJwt = jwtDecode(sessionStorage.getItem('auth-token'));
     const canEditMetaData = decodedJwt.user.department === ticket?.departmentId?._id || decodedJwt.user.role === 'Admin';
 
@@ -45,16 +41,6 @@ function DetailView() {
             };
             return;
         });
-
-    if (isGettingTicket) {
-        return (
-            <div className='flex items-center justify-center h-full bg-wiseRose5/25'>
-                <p className='font-lato text-wiseGrey3 text-lg animate-pulse'>
-                    Loading ticket details...
-                </p>
-            </div>
-        );
-    }
 
     if (ticketFetchError || !ticket) {
         return (
@@ -96,15 +82,7 @@ function DetailView() {
                                     font-lato text-wiseGrey3
                                 `}
                         >
-                        Issue #{ticket?.ticketNumber + ' '}
-                            - Created by {
-                                ticket?.createdBy?.firstName 
-                                + ' ' 
-                                + ticket?.createdBy?.lastName[0] +'.' 
-                                + ' ' 
-                                + '-' 
-                                + ' '  
-                                + calculateTimeElapsed(ticket?.updatedAt)}
+                        {`Issue #${ticket?.ticketNumber} - Created by ${ticket?.createdBy?.firstName} ${ticket?.createdBy?.lastName[0]}. - ${calculateTimeElapsed(ticket?.updatedAt)}`}
                         </p>
                     </div>
                     <div className='content-end'>
@@ -159,107 +137,128 @@ function DetailView() {
                         className={`
                             inner-outer-most flex flex-col gap-5 border border-wiseGrey4/30
                             bg-white p-7 rounded-2xl min-w-100 min-h-0 self-start
-                        `}>
-                        <h1
-                            className={`
-                                   font-lato text-xl font-bold 
-                                `}
-                        >
-                            Issue Details
-                        </h1>
-                        <div className='grid gap-2'>
-                            <h3 className='font-lato font-semibold '>Status</h3>
-                            {canEditMetaData
-                            ? ( 
-                                <Select
-                                    unstyled
-                                    value={draftStatus}
-                                    options={statusOptions}
-                                    placeholder={ticket.status}
-                                    onChange={(selectedOption) => setDraftStatus(selectedOption)}
-                                    classNames={style2} />
-                                )
-                                : (<>
+                        `}
+                    >
+                        {isGettingTicket
+                            ? (
+                                <>
+                                    {Array.from({length: 4}, (_, i) => i + 1).map((item, index) => (
+                                        <div>
+                                            <p className='
+                                                font-lato font-light
+                                                bg-wiseRose5 px-3 py-1 rounded-lg
+                                            '>
+                                                <span className='opacity-0'>.</span>
+                                            </p>
+                                        </div>    
+                                    ))}
+                                </>
+                            )
+                            : (
+                            <>
+                                <h1
+                                    className={`
+                                        font-lato text-xl font-bold 
+                                        `}
+                                >
+                                    Issue Details
+                                </h1>
+                                <div className='grid gap-2'>
+                                    <h3 className='font-lato font-semibold '>Status</h3>
+                                    {canEditMetaData
+                                    ? ( 
+                                        <Select
+                                            unstyled
+                                            value={draftStatus}
+                                            options={statusOptions}
+                                            placeholder={ticket.status}
+                                            onChange={(selectedOption) => setDraftStatus(selectedOption)}
+                                            classNames={style2} />
+                                        )
+                                        : (<>
+                                            <p className='
+                                                font-lato font-light
+                                                bg-wiseRose5 px-3 py-1 rounded-lg
+                                            '>
+                                                {ticket?.status}
+                                            </p>       
+                                        </>)
+                                    }
+                                </div>
+                                <div
+                                    className='flex flex-col gap-2 '
+                                >
+                                    <h3 className='font-lato font-semibold '>
+                                        Assignee
+                                    </h3>
+                                    {canEditMetaData
+                                        ? (
+                                            <div className=' font-lato grid gap-3'>
+                                                {allUsersError 
+                                                    ? (
+                                                        <p>
+                                                            Error Retrieving users
+                                                        </p>
+                                                    ) 
+                                                    : allUsersPending ? (
+                                                        <p>
+                                                            Loading users...
+                                                        </p>
+                                                    )
+                                                    : (
+                                                        <Select
+                                                        unstyled
+                                                        value={draftAssignee}
+                                                        placeholder={ticket?.assignedTo ? ticket.assignedTo.firstName + " " + ticket.assignedTo.lastName : 'Unassigned'}
+                                                        options={assignableUsers?.map((user) => {
+                                                            if(user?.departmentId?._id === ticket?.departmentId?._id) {
+                                                                return {
+                                                                    label: user.firstName + ' ' + user.lastName,
+                                                                    value: user._id
+                                                                }
+                                                            }
+                                                            return;
+                                                        })}
+                                                        onChange={(selectedOption) => setDraftAssignee(selectedOption)}
+                                                        classNames={style2} />
+                                                    )
+                                                }
+                                                
+                                            </div>
+                                        )
+                                        : (<>
+                                            <p className='
+                                                font-lato font-light
+                                                bg-wiseRose5 px-3 py-1 rounded-lg
+                                            '>
+                                                {ticket?.assignedTo}
+                                            </p>        
+                                        </>)
+                                    }
+                                </div>
+                                <div className='grid gap-3'>
+                                    <h3 className='font-lato font-semibold'>Department</h3>
                                     <p className='
                                         font-lato font-light
                                         bg-wiseRose5 px-3 py-1 rounded-lg
                                     '>
-                                        {ticket?.status}
-                                    </p>       
-                                </>)
-                            }
-                        </div>
-                        <div
-                            className='flex flex-col gap-2 '
-                        >
-                            <h3 className='font-lato font-semibold '>
-                                Assignee
-                            </h3>
-                            {canEditMetaData
-                                ? (
-                                    <div className=' font-lato grid gap-3'>
-                                        {allUsersError 
-                                            ? (
-                                                <p>
-                                                    Error Retrieving users
-                                                </p>
-                                            ) 
-                                            : allUsersPending ? (
-                                                <p>
-                                                    Loading users...
-                                                </p>
-                                            )
-                                            : (
-                                                <Select
-                                                unstyled
-                                                value={draftAssignee}
-                                                placeholder={ticket?.assignedTo ? ticket.assignedTo.firstName + " " + ticket.assignedTo.lastName : 'Unassigned'}
-                                                options={assignableUsers?.map((user) => {
-                                                    if(user?.departmentId?._id === ticket?.departmentId?._id) {
-                                                        return {
-                                                            label: user.firstName + ' ' + user.lastName,
-                                                            value: user._id
-                                                        }
-                                                    }
-                                                    return;
-                                                })}
-                                                onChange={(selectedOption) => setDraftAssignee(selectedOption)}
-                                                classNames={style2} />
-                                            )
-                                        }
-                                        
-                                    </div>
-                                )
-                                : (<>
+                                        {ticket?.departmentId?.name}
+                                    </p>
+                                </div>
+                                <div className='grid gap-3'>
+                                    <h3 className='font-lato font-semibold '>
+                                        Request Type
+                                    </h3>
                                     <p className='
                                         font-lato font-light
                                         bg-wiseRose5 px-3 py-1 rounded-lg
                                     '>
-                                        {ticket?.assignedTo}
-                                    </p>        
-                                </>)
-                            }
-                        </div>
-                        <div className='grid gap-3'>
-                            <h3 className='font-lato font-semibold'>Department</h3>
-                            <p className='
-                                font-lato font-light
-                                bg-wiseRose5 px-3 py-1 rounded-lg
-                            '>
-                                {ticket?.departmentId?.name}
-                            </p>
-                        </div>
-                        <div className='grid gap-3'>
-                            <h3 className='font-lato font-semibold '>
-                                Request Type
-                            </h3>
-                            <p className='
-                                font-lato font-light
-                                bg-wiseRose5 px-3 py-1 rounded-lg
-                            '>
-                                {ticket?.ticketType}
-                            </p>
-                        </div>
+                                        {ticket?.ticketType}
+                                    </p>
+                                </div>
+                            </>
+                            )
+                        }
                     </div>    
                 </div>
             </div>
