@@ -40,7 +40,7 @@ function useUpdateUser() {
                 finalPayload.role = destructRole;
             };
 
-            const response = await fetch(url(`update-user/${payload._id}`), {
+            const response = await fetch(url(`${payload._id}/update-user`), {
                 method: 'PUT',
                 headers: {
                     Accept: 'application/JSON',
@@ -312,7 +312,7 @@ function useDeleteUser() {
     const deleteUser = useMutation({ 
         mutationFn: async (payload) => {
             console.log(payload._id)
-            const response = await fetch(url(`delete/${payload._id}`), {
+            const response = await fetch(url(`${payload._id}/delete`), {
                 method: 'DELETE',
                 headers: {
                     Accept: 'application/JSON',

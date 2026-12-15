@@ -74,7 +74,7 @@ function useEditDepartment () {
     const updateDepartment = useMutation({
         mutationFn: async (payload) => {
 
-            const response = await fetch(url(`edit-department/${payload._id}`), {
+            const response = await fetch(url(`${payload._id}/edit-department`), {
                 method: 'PUT',
                 headers: {
                     Accept: 'application/JSON',
