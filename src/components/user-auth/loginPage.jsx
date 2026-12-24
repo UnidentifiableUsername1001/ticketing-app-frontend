@@ -142,6 +142,7 @@ function LoginPage() {
                             ? (
                                 <>
                                     <h1
+                                        data-testid='login-heading'
                                         className="
                                             font-extrabold font-lato text-wiseGrey1
                                             text-4xl
@@ -149,7 +150,8 @@ function LoginPage() {
                                     >
                                         Sign in to WiseTickets
                                     </h1>
-                                    <Link 
+                                    <Link
+                                        data-testid='register-link' 
                                         to={'/register'}
                                         className="
                                             flex flex-row gap-2 font-lato
@@ -189,6 +191,7 @@ function LoginPage() {
                                             </span>
                                         </label>
                                         <input
+                                            data-testid='email-input'
                                             id="email"
                                             type="email"
                                             className="
@@ -214,6 +217,7 @@ function LoginPage() {
                                                 Password
                                             </span>
                                             <div
+                                                data-testid='reset-password-link'
                                                 onClick={() => setShowResetJSX(!showResetJSX)}
                                                 className="
                                                     cursor-pointer font-lato text-wiseRose3  font-bold transition-all duration-150
@@ -224,6 +228,7 @@ function LoginPage() {
                                             </div>
                                         </label>
                                         <input
+                                            data-testid='password-input'
                                             id="password"
                                             type={inputType}
                                             className="
@@ -235,6 +240,7 @@ function LoginPage() {
                                             onChange={(e) => setLoginData({...loginData, password: e.target.value})}
                                         />
                                         <p
+                                            data-testid='show-password'
                                             className="
                                                 cursor-pointer font-lato text-wiseRose3 font-bold transition-all duration-150
                                                 hover:underline hover:text-wiseRose2
@@ -247,7 +253,7 @@ function LoginPage() {
                                     <div className="subtext-section">
                                         {error ? (
                                             <>
-                                                <p className="error-pop-up">
+                                                <p data-testid='error-pop-up' className="error-pop-up">
                                                     {error}
                                                 </p>
                                             </>
@@ -265,6 +271,7 @@ function LoginPage() {
                                             className={`
                                                 ${loggingIn 
                                                     ? `
+                                                        loading-style
                                                         cursor-progress
                                                         py-2 bg-wiseGre4/60 rounded-lg
                                                         text-wiseGrey1 text-xl font-normal

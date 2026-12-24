@@ -59,6 +59,7 @@ export function PasswordReset () {
     return (
         <>
             <h1
+                data-testid='reset-heading'
                 className="
                     font-extrabold font-lato text-wiseGrey1
                     text-4xl
@@ -81,6 +82,7 @@ export function PasswordReset () {
                     </span>
                 </label>
                 <input
+                    data-testid='reset-email-input' 
                     id="email"
                     type="email"
                     placeholder="Enter your email"
@@ -107,6 +109,7 @@ export function PasswordReset () {
                     </span>
                 </label>
                 <input
+                    date-testid='reset-password-input'
                     id="password"
                     type={inputType}
                     className="
@@ -120,6 +123,7 @@ export function PasswordReset () {
                 />
                 {currPassInput === 'oldPassword' ? (
                     <p
+                        data-testid='show-password'
                         className="
                             cursor-pointer font-lato text-wiseRose3 font-bold transition-all duration-150
                             hover:underline hover:text-wiseRose2
@@ -146,6 +150,7 @@ export function PasswordReset () {
                     </span>
                 </label>
                 <input
+                    date-testid='new-password-input'
                     id="password"
                     type={inputType}
                     className="
@@ -159,6 +164,7 @@ export function PasswordReset () {
                 />
                 {currPassInput === 'newPassword' ? (
                     <p
+                        data-testid='show-password'
                         className="
                             cursor-pointer font-lato text-wiseRose3 font-bold transition-all duration-150
                             hover:underline hover:text-wiseRose2
@@ -185,6 +191,7 @@ export function PasswordReset () {
                     </span>
                 </label>
                 <input
+                    data-testid='reenter-new-password-input'
                     id="password"
                     type={inputType}
                     className="
@@ -198,6 +205,7 @@ export function PasswordReset () {
                 />
                 {currPassInput === 'reenterPassword' ? (
                     <p
+                        data-testid='show-password'
                         className="
                             cursor-pointer font-lato text-wiseRose3 font-bold transition-all duration-150
                             hover:underline hover:text-wiseRose2
@@ -213,7 +221,7 @@ export function PasswordReset () {
             <div className="subtext-section">
                 {showError ? (
                     <>
-                        <p className="error-pop-up">
+                        <p data-testid='error-pop-up' className="error-pop-up">
                             {showError}
                         </p>
                     </>
@@ -226,6 +234,7 @@ export function PasswordReset () {
             </div>
             <div className="-mt-10">    
                 <button type="button"
+                    data-testid="reset-button"
                     onClick={() => handleSubmit()} 
                     className="cursor-pointer
                                 py-2 bg-wiseSkin rounded-lg
