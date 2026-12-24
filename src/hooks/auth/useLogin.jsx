@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { HttpError } from "../../utils/errors";
 import { jwtDecode } from "jwt-decode";
 
-function useLogin (object) {
+function useLogin () {
 
     const { setIsLoggedIn } = useAppContext();
     const url = `${config.backendUrl}/api/auth/login`;
@@ -25,7 +25,7 @@ function useLogin (object) {
                 let errorData;
                 
                 try {
-                    errorData = response.json();
+                    errorData = await response.json();
                 } catch (e){
                     throw new Error(`Error was not JSON. Status: ${response.status}`)
                 }
@@ -36,12 +36,7 @@ function useLogin (object) {
             };
 
             const data = await response.json();
-            setIsLoggedIn(true);
 
-            return data
-        },
-
-        onSuccess: (data) => {
             const decodedJwt = jwtDecode(data.authToken);
 
             sessionStorage.setItem('auth-token', data.authToken);
@@ -57,7 +52,6 @@ function useLogin (object) {
 
     return {
         loginFunc: login.mutateAsync,
-        successData: login.data,
         loggingIn: login.isPending,
         loggedIn: login.isSuccess,
         errorData: login.error,

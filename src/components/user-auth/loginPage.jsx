@@ -5,7 +5,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { PasswordReset } from "./PasswordReset";
 import { ToastContext } from "../../context/toast-notification/ToastContext";
-import { jwtDecode } from "jwt-decode";
 
 function LoginPage() {
 
@@ -261,7 +260,8 @@ function LoginPage() {
                                     </div>
                                     <div className="-mt-10">    
                                         <button type="button"
-                                            onClick={() => handleLogin()} 
+                                            onClick={() => handleLogin()}
+                                            data-testid="login-button"
                                             className={`
                                                 ${loggingIn 
                                                     ? `
